@@ -59,16 +59,3 @@ app/src/main/java/com/unilife/app/
    ```powershell
    .\gradlew.bat testDebugUnitTest assembleDebug
    ```
-
----
-
-## 👥 Thành viên Nhóm 01
-
-| STT | MSSV | Họ và tên | Vai trò chính | Issues phụ trách |
-| :---: | :---: | :--- | :--- | :--- |
-| 1 | `745102068` | **Phạm Hoài Nam** | Core SQLite, DAO, Firebase Sync Engine & Release APK | `#1`, `#7`, `#8`, `#9`, `#14`, `#18`, `#19`, `#20` |
-| 2 | `745102085` | **Phạm Anh Quân** | Nhóm trưởng, Giao diện Trang chủ (`MH-01`) & Điều hướng | `#2`, `#12`, `#16`, `#18`, `#20` |
-| 3 | `715102026` | **Lương Thị Ngọc Ánh** | Quản lý Lịch học (`MH-02`) & Liên kết môn học | `#3`, `#12`, `#15` |
-| 4 | `745102067` | **Nguyễn Thành Nam** | Quản lý Deadline (`MH-03`) & Kiểm thử Offline | `#4`, `#13`, `#15` |
-| 5 | `745102049` | **Hoàng Thị Thanh Kiều** | Tính điểm GPA (`MH-04`) & Kiểm thử tự động | `#5`, `#13`, `#15`, `#17` |
-| 6 | `715102158` | **Nguyễn Thị Lan Phương** | Ghi chú Notion, Checklist (`MH-05`/`MH-06`) & Giao diện Auth/Sync | `#6`, `#7`, `#10`, `#11`, `#15`, `#16`, `#17` |
