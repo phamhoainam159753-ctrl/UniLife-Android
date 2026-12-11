@@ -86,4 +86,37 @@ final class BaseDaoHelper {
         }
         return total;
     }
+
+    static int countActiveRows(SQLiteDatabase db, String tableName) {
+        try (Cursor c = db.rawQuery(
+                "SELECT COUNT(*) FROM " + tableName + " WHERE " + UniLifeDbHelper.COL_IS_DELETED + " = 0",
+                null)) {
+            if (c.moveToFirst()) {
+                return c.getInt(0);
+            }
+            return 0;
+        }
+    }
+
+    static void markAllPending(SQLiteDatabase db) {
+        String[] tables = {
+                UniLifeDbHelper.TABLE_SCHEDULES,
+                UniLifeDbHelper.TABLE_DEADLINES,
+                UniLifeDbHelper.TABLE_GRADES,
+                UniLifeDbHelper.TABLE_NOTES,
+                UniLifeDbHelper.TABLE_NOTE_CHECKLISTS
+        };
+        ContentValues cv = new ContentValues();
+        cv.put(UniLifeDbHelper.COL_SYNC_STATUS, BaseSyncModel.SYNC_STATUS_PENDING);
+        db.beginTransaction();
+        try {
+            for (String table : tables) {
+                db.update(table, cv, UniLifeDbHelper.COL_SYNC_STATUS + " != ?",
+                        new String[]{BaseSyncModel.SYNC_STATUS_PENDING});
+            }
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
+    }
 }

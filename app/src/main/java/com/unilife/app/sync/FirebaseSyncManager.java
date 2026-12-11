@@ -9,7 +9,10 @@ import android.os.Looper;
 
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
+import com.google.firebase.auth.AuthCredential;
+import com.google.firebase.auth.EmailAuthProvider;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseAuthRecentLoginRequiredException;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
@@ -50,12 +53,44 @@ public class FirebaseSyncManager {
 
     private static final int FIRESTORE_BATCH_LIMIT = 400;
     private static final long NETWORK_TIMEOUT_SECONDS = 25L;
+    private static final long AUTO_SYNC_PULL_COOLDOWN_MS = 60_000L;
 
     public enum SyncErrorType {
         NOT_AUTHENTICATED,
         NO_NETWORK,
         SYNC_IN_PROGRESS,
+        REQUIRES_REAUTH,
         FAILED
+    }
+
+    public static final class LocalDataSummary {
+        private final int scheduleCount;
+        private final int deadlineCount;
+        private final int gradeCount;
+        private final int noteCount;
+
+        public LocalDataSummary(int scheduleCount, int deadlineCount, int gradeCount, int noteCount) {
+            this.scheduleCount = scheduleCount;
+            this.deadlineCount = deadlineCount;
+            this.gradeCount = gradeCount;
+            this.noteCount = noteCount;
+        }
+
+        public int getScheduleCount() {
+            return scheduleCount;
+        }
+
+        public int getDeadlineCount() {
+            return deadlineCount;
+        }
+
+        public int getGradeCount() {
+            return gradeCount;
+        }
+
+        public int getNoteCount() {
+            return noteCount;
+        }
     }
 
     public static final class SyncResult {
@@ -131,6 +166,11 @@ public class FirebaseSyncManager {
         return noteDao.countAllPendingChanges();
     }
 
+    public LocalDataSummary getLocalDataSummary() {
+        int[] counts = noteDao.countActiveSummary();
+        return new LocalDataSummary(counts[0], counts[1], counts[2], counts[3]);
+    }
+
     public boolean isNetworkAvailable() {
         ConnectivityManager cm = (ConnectivityManager)
                 appContext.getSystemService(Context.CONNECTIVITY_SERVICE);
@@ -201,13 +241,21 @@ public class FirebaseSyncManager {
 
     /**
      * Tự động đồng bộ nhẹ ở chế độ nền khi người dùng bật công tắc tự động đồng bộ và đang có mạng.
+     * Nếu còn dữ liệu PENDING sẽ đẩy ngay; nếu không còn PENDING vẫn kéo cập nhật từ đám mây
+     * sau mỗi chu kỳ tối thiểu {@link #AUTO_SYNC_PULL_COOLDOWN_MS}.
      */
     public void syncInBackgroundIfEligible(Runnable onSyncedUiRefresh) {
         if (!syncPrefs.isAutoSyncEnabled()) {
             return;
         }
         FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
-        if (currentUser == null || !isNetworkAvailable() || getPendingCount() <= 0) {
+        if (currentUser == null || !isNetworkAvailable()) {
+            return;
+        }
+        int pendingCount = getPendingCount();
+        long lastSyncAt = syncPrefs.getLastSyncAt(currentUser.getUid());
+        long elapsed = System.currentTimeMillis() - lastSyncAt;
+        if (pendingCount <= 0 && lastSyncAt > 0L && elapsed < AUTO_SYNC_PULL_COOLDOWN_MS) {
             return;
         }
         syncNow(new SyncCallback() {
@@ -223,6 +271,102 @@ public class FirebaseSyncManager {
                 // Chế độ tự động chạy nền không làm phiền người dùng bằng thông báo lỗi
             }
         });
+    }
+
+    /**
+     * Xóa toàn bộ dữ liệu đám mây của tài khoản trên Cloud Firestore và xóa tài khoản Firebase Auth (LG-03).
+     * Dữ liệu cục bộ trên thiết bị được giữ nguyên và đặt về PENDING để tiếp tục dùng Offline (LG-05).
+     */
+    public void deleteCloudDataAndAccount(String reauthPassword, SyncCallback callback) {
+        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
+        if (currentUser == null) {
+            notifyError(callback, SyncErrorType.NOT_AUTHENTICATED,
+                    appContext.getString(R.string.sync_error_not_logged_in));
+            return;
+        }
+        if (!isNetworkAvailable()) {
+            notifyError(callback, SyncErrorType.NO_NETWORK,
+                    appContext.getString(R.string.sync_error_no_network));
+            return;
+        }
+        if (!SYNC_IN_PROGRESS.compareAndSet(false, true)) {
+            notifyError(callback, SyncErrorType.SYNC_IN_PROGRESS,
+                    appContext.getString(R.string.sync_in_progress));
+            return;
+        }
+
+        final String uid = currentUser.getUid();
+        final String email = currentUser.getEmail();
+        SYNC_EXECUTOR.execute(() -> {
+            try {
+                if (reauthPassword != null && email != null && !email.trim().isEmpty()) {
+                    AuthCredential credential = EmailAuthProvider.getCredential(email, reauthPassword);
+                    Tasks.await(currentUser.reauthenticate(credential), NETWORK_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+                }
+
+                DocumentReference userRoot = FirebaseFirestore.getInstance()
+                        .collection(SyncMapper.COLLECTION_USERS)
+                        .document(uid);
+                int deletedDocs = deleteAllCloudCollections(userRoot);
+
+                Tasks.await(currentUser.delete(), NETWORK_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+
+                syncPrefs.clearLastSyncAt(uid);
+                syncPrefs.setAutoSyncEnabled(false);
+                noteDao.markAllRecordsPending();
+
+                SyncResult result = new SyncResult(deletedDocs, 0, System.currentTimeMillis());
+                if (callback != null) {
+                    mainHandler.post(() -> callback.onSuccess(result));
+                }
+            } catch (Exception e) {
+                Throwable cause = (e instanceof ExecutionException && e.getCause() != null) ? e.getCause() : e;
+                if (cause instanceof FirebaseAuthRecentLoginRequiredException) {
+                    notifyError(callback, SyncErrorType.REQUIRES_REAUTH,
+                            appContext.getString(R.string.sync_delete_reauth_required));
+                } else {
+                    SyncErrorType type = isOfflineException(e)
+                            ? SyncErrorType.NO_NETWORK
+                            : SyncErrorType.FAILED;
+                    String msg = type == SyncErrorType.NO_NETWORK
+                            ? appContext.getString(R.string.sync_error_no_network)
+                            : appContext.getString(R.string.sync_delete_account_failed);
+                    notifyError(callback, type, msg);
+                }
+            } finally {
+                SYNC_IN_PROGRESS.set(false);
+            }
+        });
+    }
+
+    private int deleteAllCloudCollections(DocumentReference userRoot) throws Exception {
+        String[] collections = {
+                SyncMapper.COLLECTION_SCHEDULES,
+                SyncMapper.COLLECTION_DEADLINES,
+                SyncMapper.COLLECTION_GRADES,
+                SyncMapper.COLLECTION_NOTES,
+                SyncMapper.COLLECTION_NOTE_CHECKLISTS
+        };
+        List<DocumentReference> refsToDelete = new ArrayList<>();
+        for (String col : collections) {
+            QuerySnapshot snap = Tasks.await(
+                    userRoot.collection(col).get(), NETWORK_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+            for (DocumentSnapshot doc : snap.getDocuments()) {
+                refsToDelete.add(doc.getReference());
+            }
+        }
+        FirebaseFirestore firestore = FirebaseFirestore.getInstance();
+        int deleted = 0;
+        for (int start = 0; start < refsToDelete.size(); start += FIRESTORE_BATCH_LIMIT) {
+            int end = Math.min(start + FIRESTORE_BATCH_LIMIT, refsToDelete.size());
+            WriteBatch batch = firestore.batch();
+            for (int i = start; i < end; i++) {
+                batch.delete(refsToDelete.get(i));
+            }
+            Tasks.await(batch.commit(), NETWORK_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+            deleted += (end - start);
+        }
+        return deleted;
     }
 
     private int pushPendingRecords(DocumentReference userRoot) throws Exception {

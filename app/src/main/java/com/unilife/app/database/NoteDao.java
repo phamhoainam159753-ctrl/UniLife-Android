@@ -182,6 +182,20 @@ public class NoteDao {
         return BaseDaoHelper.countAllPending(dbHelper.getReadableDatabase());
     }
 
+    public int[] countActiveSummary() {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        return new int[]{
+                BaseDaoHelper.countActiveRows(db, UniLifeDbHelper.TABLE_SCHEDULES),
+                BaseDaoHelper.countActiveRows(db, UniLifeDbHelper.TABLE_DEADLINES),
+                BaseDaoHelper.countActiveRows(db, UniLifeDbHelper.TABLE_GRADES),
+                BaseDaoHelper.countActiveRows(db, UniLifeDbHelper.TABLE_NOTES)
+        };
+    }
+
+    public void markAllRecordsPending() {
+        BaseDaoHelper.markAllPending(dbHelper.getWritableDatabase());
+    }
+
     public void upsertAllFromSync(List<Note> remoteList) {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         db.beginTransaction();

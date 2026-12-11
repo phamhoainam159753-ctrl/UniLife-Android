@@ -35,6 +35,13 @@ public class SyncPrefs {
         prefs.edit().putLong(KEY_LAST_SYNC_PREFIX + uid, epochMillis).apply();
     }
 
+    public void clearLastSyncAt(String uid) {
+        if (uid == null || uid.trim().isEmpty()) {
+            return;
+        }
+        prefs.edit().remove(KEY_LAST_SYNC_PREFIX + uid).apply();
+    }
+
     public boolean isAutoSyncEnabled() {
         return prefs.getBoolean(KEY_AUTO_SYNC, false);
     }

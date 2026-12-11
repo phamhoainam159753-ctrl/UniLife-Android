@@ -195,7 +195,14 @@
     <string name="auth_consent_text">Tôi đồng ý lưu trữ email và dữ liệu học tập cá nhân lên Cloud Firestore để đồng bộ đa thiết bị (tuân thủ Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15).</string>
     <string name="auth_btn_login">Đăng nhập</string>
     <string name="auth_btn_register">Đăng ký tài khoản mới</string>
+    <string name="auth_btn_forgot_password">Quên mật khẩu?</string>
     <string name="auth_btn_continue_offline">Tiếp tục chế độ Offline</string>
+    <string name="auth_forgot_dialog_title">Đặt lại mật khẩu</string>
+    <string name="auth_forgot_dialog_message">Nhập địa chỉ email đã đăng ký. UniLife sẽ gửi liên kết đặt lại mật khẩu qua email của bạn.</string>
+    <string name="auth_forgot_send_btn">Gửi email</string>
+    <string name="auth_forgot_success">Đã gửi email đặt lại mật khẩu. Vui lòng kiểm tra hộp thư (kể cả mục Spam).</string>
+    <string name="auth_forgot_failed">Không thể gửi email đặt lại mật khẩu. Hãy kiểm tra lại địa chỉ email.</string>
+    <string name="auth_toggle_password_desc">Hiện hoặc ẩn mật khẩu</string>
     <string name="auth_error_email_empty">Vui lòng nhập địa chỉ email</string>
     <string name="auth_error_email_invalid">Địa chỉ email không đúng định dạng</string>
     <string name="auth_error_password_empty">Vui lòng nhập mật khẩu</string>
@@ -207,6 +214,9 @@
     <string name="auth_error_email_in_use">Email này đã được đăng ký trước đó</string>
     <string name="auth_error_weak_password">Mật khẩu quá yếu, vui lòng chọn mật khẩu mạnh hơn</string>
     <string name="auth_error_invalid_email">Email không hợp lệ</string>
+    <string name="auth_error_too_many_requests">Bạn đã thử quá nhiều lần, vui lòng đợi ít phút rồi thử lại</string>
+    <string name="auth_error_user_disabled">Tài khoản này đã bị vô hiệu hóa</string>
+    <string name="auth_error_operation_not_allowed">Phương thức đăng nhập Email/Mật khẩu chưa được bật trên Firebase</string>
     <string name="auth_error_generic">Không thể xác thực tài khoản, vui lòng thử lại</string>
 
     <!-- MH-08: Cài đặt & Đồng bộ (FR-08, SF-05, LG-05) -->
@@ -221,8 +231,10 @@
     <string name="sync_last_sync_never">Chưa từng đồng bộ</string>
     <string name="sync_pending_count_label">Dữ liệu chờ đồng bộ:</string>
     <string name="sync_pending_count_value">%1$d bản ghi</string>
+    <string name="sync_data_summary_label">Dữ liệu trên máy:</string>
+    <string name="sync_data_summary_value">%1$d lịch · %2$d deadline · %3$d điểm · %4$d ghi chú</string>
     <string name="sync_auto_switch_title">Tự động đồng bộ</string>
-    <string name="sync_auto_switch_desc">Tự động đẩy thay đổi lên đám mây khi mở Trang chủ có kết nối mạng</string>
+    <string name="sync_auto_switch_desc">Tự động đồng bộ hai chiều khi mở Trang chủ hoặc khi vừa bật mạng</string>
     <string name="sync_btn_now">Đồng bộ ngay</string>
     <string name="sync_btn_syncing">Đang đồng bộ...</string>
     <string name="sync_btn_logout">Đăng xuất</string>
@@ -236,6 +248,16 @@
     <string name="sync_logout_warning_message">Hiện còn %1$d thay đổi chưa được đồng bộ lên đám mây. Dữ liệu vẫn được giữ trên máy này nhưng chưa sao lưu lên tài khoản. Bạn có chắc chắn muốn đăng xuất?</string>
     <string name="sync_logout_confirm_btn">Đăng xuất</string>
     <string name="sync_logout_success">Đã đăng xuất, ứng dụng tiếp tục chạy ở chế độ Offline</string>
+    <string name="sync_btn_delete_account">Xóa tài khoản &amp; dữ liệu đám mây</string>
+    <string name="sync_btn_deleting_account">Đang xóa tài khoản...</string>
+    <string name="sync_delete_confirm_title">Xóa tài khoản &amp; dữ liệu đám mây?</string>
+    <string name="sync_delete_confirm_message">Toàn bộ dữ liệu sao lưu trên Cloud Firestore và tài khoản đăng nhập sẽ bị xóa vĩnh viễn. Dữ liệu học tập trên máy vẫn được giữ an toàn ở chế độ Offline. Bạn có chắc chắn muốn tiếp tục?</string>
+    <string name="sync_delete_confirm_btn">Xóa vĩnh viễn</string>
+    <string name="sync_delete_reauth_title">Xác nhận lại mật khẩu</string>
+    <string name="sync_delete_reauth_required">Để bảo mật, vui lòng nhập lại mật khẩu hiện tại trước khi xóa tài khoản.</string>
+    <string name="sync_delete_reauth_empty">Vui lòng nhập mật khẩu để xác nhận</string>
+    <string name="sync_delete_account_success">Đã xóa tài khoản &amp; dữ liệu đám mây. Ứng dụng tiếp tục hoạt động Offline.</string>
+    <string name="sync_delete_account_failed">Không thể xóa tài khoản lúc này. Vui lòng kiểm tra mật khẩu hoặc thử lại sau.</string>
 
     <!-- Tùy chỉnh giao diện / Theme (Notion, Thời tiết, IT, Game) -->
     <string name="home_theme_desc">Đổi giao diện</string>

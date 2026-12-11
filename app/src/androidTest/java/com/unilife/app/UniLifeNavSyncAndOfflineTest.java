@@ -11,7 +11,10 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 import com.unilife.app.activity.AuthActivity;
 import com.unilife.app.activity.MainActivity;
 import com.unilife.app.activity.NoteDetailActivity;
+import com.unilife.app.database.NoteDao;
 import com.unilife.app.database.ScheduleDao;
+import com.unilife.app.model.BaseSyncModel;
+import com.unilife.app.model.Note;
 import com.unilife.app.model.Schedule;
 import com.unilife.app.sync.FirebaseSyncManager;
 
@@ -161,5 +164,35 @@ public class UniLifeNavSyncAndOfflineTest {
         assertTrue(latch.await(5, TimeUnit.SECONDS));
         assertEquals(FirebaseSyncManager.SyncErrorType.NOT_AUTHENTICATED, errorRef.get());
         assertTrue(syncManager.getPendingCount() >= 1);
+    }
+
+    @Test
+    public void testForgotPasswordDialogAndLocalSyncSummary() {
+        ScheduleDao scheduleDao = new ScheduleDao(context);
+        Schedule schedule = new Schedule("Lập trình Mobile", 2, "07:00", "09:30",
+                "A101", "Cô Lan", Schedule.DEFAULT_COLOR_HEX);
+        scheduleDao.insert(schedule);
+        scheduleDao.markSynced(schedule.getSyncId());
+
+        NoteDao noteDao = new NoteDao(context);
+        noteDao.insert(new Note("Ôn tập Firebase", "Chi tiết đồng bộ", "Mobile",
+                Note.DEFAULT_COLOR_HEX, 1, Note.TEMPLATE_EXAM_REVIEW));
+
+        FirebaseSyncManager syncManager = new FirebaseSyncManager(context);
+        FirebaseSyncManager.LocalDataSummary summary = syncManager.getLocalDataSummary();
+        assertEquals(1, summary.getScheduleCount());
+        assertEquals(1, summary.getNoteCount());
+        assertEquals(1, syncManager.getPendingCount());
+
+        noteDao.markAllRecordsPending();
+        assertEquals(2, syncManager.getPendingCount());
+
+        try (ActivityScenario<AuthActivity> ignored = ActivityScenario.launch(AuthActivity.class)) {
+            onView(withId(R.id.edtAuthEmail)).perform(scrollTo(), replaceText("student@unilife.edu.vn"), closeSoftKeyboard());
+            onView(withId(R.id.btnAuthForgotPassword)).perform(scrollTo(), click());
+            onView(withText(R.string.auth_forgot_dialog_title)).check(matches(isDisplayed()));
+            onView(withText(R.string.auth_forgot_send_btn)).check(matches(isDisplayed()));
+            onView(withText(R.string.action_cancel)).perform(click());
+        }
     }
 }
