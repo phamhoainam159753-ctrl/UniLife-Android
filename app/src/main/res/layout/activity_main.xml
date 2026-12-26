@@ -8,7 +8,7 @@
     android:orientation="vertical"
     tools:context=".activity.MainActivity">
 
-    <!-- Thanh tiêu đề đầu trang -->
+    <!-- Header phong cách Dribbble Schedule App: logo mới + lời chào + nút hành động -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -20,11 +20,19 @@
         android:paddingEnd="12dp"
         android:paddingBottom="12dp">
 
-        <ImageView
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:contentDescription="@string/logo_content_desc"
-            android:src="@drawable/ic_unilife_logo" />
+        <FrameLayout
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_logo_container"
+            android:padding="4dp">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/logo_content_desc"
+                android:scaleType="fitCenter"
+                android:src="@drawable/img_unilife_logo" />
+        </FrameLayout>
 
         <LinearLayout
             android:layout_width="0dp"
@@ -36,38 +44,52 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:letterSpacing="-0.02"
                 android:text="@string/app_name"
                 android:textColor="?attr/unilifeTextPrimary"
-                android:textSize="19sp"
+                android:textSize="20sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tvHomeDateSubtitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:text="@string/home_greeting"
                 android:textColor="?attr/unilifeTextSecondary"
                 android:textSize="12sp" />
         </LinearLayout>
 
         <ImageButton
+            android:id="@+id/btnHomeReminder"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="2dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/home_reminder_desc"
+            android:padding="7dp"
+            android:src="@drawable/ic_bell"
+            app:tint="?attr/unilifePrimary" />
+
+        <ImageButton
             android:id="@+id/btnHomeTheme"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
             android:layout_marginEnd="2dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/home_theme_desc"
-            android:padding="8dp"
+            android:padding="7dp"
             android:src="@drawable/ic_palette"
             app:tint="?attr/unilifePrimary" />
 
         <ImageButton
             android:id="@+id/btnHomeSync"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/home_sync_desc"
-            android:padding="8dp"
+            android:padding="7dp"
             android:src="@drawable/ic_sync"
             app:tint="?attr/unilifePrimary" />
     </LinearLayout>
@@ -91,28 +113,31 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Nhãn trạng thái Offline / Đồng bộ & Giao diện hiện tại (không bị cắt chữ trên 5.0") -->
+            <!-- Hàng nhãn trạng thái Offline/Đồng bộ & Giao diện (gọn đẹp, không cắt chữ) -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:orientation="vertical">
+                android:layout_marginBottom="14dp"
+                android:orientation="horizontal">
 
                 <TextView
                     android:id="@+id/tvHomeSyncBadge"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="6dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
                     android:background="@drawable/bg_pill_rounded"
                     android:clickable="true"
+                    android:ellipsize="end"
                     android:focusable="true"
+                    android:maxLines="1"
                     android:paddingStart="12dp"
-                    android:paddingTop="5dp"
+                    android:paddingTop="6dp"
                     android:paddingEnd="12dp"
-                    android:paddingBottom="5dp"
+                    android:paddingBottom="6dp"
                     android:text="@string/home_offline_badge"
                     android:textColor="?attr/unilifePrimary"
-                    android:textSize="12sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -121,34 +146,36 @@
                     android:layout_height="wrap_content"
                     android:background="@drawable/bg_day_unselected"
                     android:clickable="true"
+                    android:ellipsize="end"
                     android:focusable="true"
+                    android:maxLines="1"
                     android:paddingStart="11dp"
-                    android:paddingTop="4dp"
+                    android:paddingTop="6dp"
                     android:paddingEnd="11dp"
-                    android:paddingBottom="4dp"
+                    android:paddingBottom="6dp"
                     android:text="@string/theme_notion_light"
                     android:textColor="?attr/unilifeTextSecondary"
-                    android:textSize="12sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Thẻ Lịch học tiếp theo (FR-01.1, BR-03) -->
+            <!-- Hero Card: Lịch học tiếp theo (Dribbble Featured Focus Card với gradient logo) -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardNextSchedule"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="18dp"
-                app:cardBackgroundColor="?attr/unilifeSurface"
-                app:cardCornerRadius="16dp"
+                android:layout_marginBottom="20dp"
+                app:cardBackgroundColor="@android:color/transparent"
+                app:cardCornerRadius="22dp"
                 app:cardElevation="0dp"
-                app:strokeColor="?attr/unilifeCardStroke"
-                app:strokeWidth="1dp">
+                app:strokeWidth="0dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/bg_hero_gradient"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="18dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -160,8 +187,9 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
+                            android:alpha="0.92"
                             android:text="@string/home_next_schedule_title"
-                            android:textColor="?attr/unilifePrimary"
+                            android:textColor="@color/surface_white"
                             android:textSize="13sp"
                             android:textStyle="bold" />
 
@@ -169,12 +197,12 @@
                             android:id="@+id/tvNextScheduleDayBadge"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:background="@drawable/bg_pill_rounded"
-                            android:paddingStart="10dp"
-                            android:paddingTop="3dp"
-                            android:paddingEnd="10dp"
-                            android:paddingBottom="3dp"
-                            android:textColor="?attr/unilifePrimary"
+                            android:background="@drawable/bg_hero_badge_frosted"
+                            android:paddingStart="11dp"
+                            android:paddingTop="4dp"
+                            android:paddingEnd="11dp"
+                            android:paddingBottom="4dp"
+                            android:textColor="@color/surface_white"
                             android:textSize="11sp"
                             android:textStyle="bold"
                             android:visibility="gone" />
@@ -185,7 +213,7 @@
                         android:id="@+id/llNextScheduleContent"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="12dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:visibility="gone">
@@ -193,13 +221,13 @@
                         <View
                             android:id="@+id/viewNextScheduleColor"
                             android:layout_width="5dp"
-                            android:layout_height="52dp"
-                            android:background="?attr/unilifePrimary" />
+                            android:layout_height="56dp"
+                            android:background="@drawable/bg_hero_badge_frosted" />
 
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="12dp"
+                            android:layout_marginStart="14dp"
                             android:layout_weight="1"
                             android:orientation="vertical">
 
@@ -207,8 +235,8 @@
                                 android:id="@+id/tvNextScheduleSubject"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textColor="?attr/unilifeTextPrimary"
-                                android:textSize="17sp"
+                                android:textColor="@color/surface_white"
+                                android:textSize="19sp"
                                 android:textStyle="bold" />
 
                             <TextView
@@ -216,7 +244,8 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
-                                android:textColor="?attr/unilifePrimary"
+                                android:alpha="0.95"
+                                android:textColor="@color/surface_white"
                                 android:textSize="14sp"
                                 android:textStyle="bold" />
 
@@ -224,8 +253,9 @@
                                 android:id="@+id/tvNextScheduleMeta"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:textColor="?attr/unilifeTextSecondary"
+                                android:layout_marginTop="3dp"
+                                android:alpha="0.82"
+                                android:textColor="@color/surface_white"
                                 android:textSize="13sp" />
                         </LinearLayout>
                     </LinearLayout>
@@ -235,29 +265,30 @@
                         android:id="@+id/llNextScheduleEmpty"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="12dp"
                         android:orientation="vertical">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/home_next_schedule_empty"
-                            android:textColor="?attr/unilifeTextPrimary"
-                            android:textSize="15sp"
+                            android:textColor="@color/surface_white"
+                            android:textSize="16sp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
+                            android:layout_marginTop="4dp"
+                            android:alpha="0.85"
                             android:text="@string/home_next_schedule_empty_hint"
-                            android:textColor="?attr/unilifeTextSecondary"
+                            android:textColor="@color/surface_white"
                             android:textSize="13sp" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Lưới 4 thẻ tiện ích nhanh (FR-01.4) -->
+            <!-- Lưới Bento 2x2 tiện ích nhanh (FR-01.4) -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -282,7 +313,7 @@
                     android:clickable="true"
                     android:focusable="true"
                     app:cardBackgroundColor="?attr/unilifeSurface"
-                    app:cardCornerRadius="14dp"
+                    app:cardCornerRadius="18dp"
                     app:cardElevation="0dp"
                     app:strokeColor="?attr/unilifeCardStroke"
                     app:strokeWidth="1dp">
@@ -294,17 +325,26 @@
                         android:orientation="horizontal"
                         android:padding="14dp">
 
-                        <ImageView
-                            android:layout_width="28dp"
-                            android:layout_height="28dp"
-                            android:contentDescription="@string/home_util_schedule"
-                            android:src="@drawable/ic_nav_schedule"
-                            app:tint="?attr/unilifePrimary" />
+                        <FrameLayout
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:background="@drawable/bg_icon_squircle_primary"
+                            android:padding="9dp">
+
+                            <ImageView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:contentDescription="@string/home_util_schedule"
+                                android:src="@drawable/ic_nav_schedule"
+                                app:tint="?attr/unilifePrimary" />
+                        </FrameLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="10dp"
+                            android:layout_marginStart="11dp"
+                            android:ellipsize="end"
+                            android:maxLines="1"
                             android:text="@string/home_util_schedule"
                             android:textColor="?attr/unilifeTextPrimary"
                             android:textSize="14sp"
@@ -321,7 +361,7 @@
                     android:clickable="true"
                     android:focusable="true"
                     app:cardBackgroundColor="?attr/unilifeSurface"
-                    app:cardCornerRadius="14dp"
+                    app:cardCornerRadius="18dp"
                     app:cardElevation="0dp"
                     app:strokeColor="?attr/unilifeCardStroke"
                     app:strokeWidth="1dp">
@@ -333,17 +373,26 @@
                         android:orientation="horizontal"
                         android:padding="14dp">
 
-                        <ImageView
-                            android:layout_width="28dp"
-                            android:layout_height="28dp"
-                            android:contentDescription="@string/home_util_deadline"
-                            android:src="@drawable/ic_nav_deadline"
-                            app:tint="?attr/unilifeStatusDanger" />
+                        <FrameLayout
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:background="@drawable/bg_icon_squircle_danger"
+                            android:padding="9dp">
+
+                            <ImageView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:contentDescription="@string/home_util_deadline"
+                                android:src="@drawable/ic_nav_deadline"
+                                app:tint="?attr/unilifeStatusDanger" />
+                        </FrameLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="10dp"
+                            android:layout_marginStart="11dp"
+                            android:ellipsize="end"
+                            android:maxLines="1"
                             android:text="@string/home_util_deadline"
                             android:textColor="?attr/unilifeTextPrimary"
                             android:textSize="14sp"
@@ -355,8 +404,8 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="20dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="22dp"
                 android:baselineAligned="false"
                 android:orientation="horizontal">
 
@@ -369,7 +418,7 @@
                     android:clickable="true"
                     android:focusable="true"
                     app:cardBackgroundColor="?attr/unilifeSurface"
-                    app:cardCornerRadius="14dp"
+                    app:cardCornerRadius="18dp"
                     app:cardElevation="0dp"
                     app:strokeColor="?attr/unilifeCardStroke"
                     app:strokeWidth="1dp">
@@ -381,17 +430,26 @@
                         android:orientation="horizontal"
                         android:padding="14dp">
 
-                        <ImageView
-                            android:layout_width="28dp"
-                            android:layout_height="28dp"
-                            android:contentDescription="@string/home_util_gpa"
-                            android:src="@drawable/ic_nav_gpa"
-                            app:tint="?attr/unilifeStatusSuccess" />
+                        <FrameLayout
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:background="@drawable/bg_icon_squircle_success"
+                            android:padding="9dp">
+
+                            <ImageView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:contentDescription="@string/home_util_gpa"
+                                android:src="@drawable/ic_nav_gpa"
+                                app:tint="?attr/unilifeStatusSuccess" />
+                        </FrameLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="10dp"
+                            android:layout_marginStart="11dp"
+                            android:ellipsize="end"
+                            android:maxLines="1"
                             android:text="@string/home_util_gpa"
                             android:textColor="?attr/unilifeTextPrimary"
                             android:textSize="14sp"
@@ -408,7 +466,7 @@
                     android:clickable="true"
                     android:focusable="true"
                     app:cardBackgroundColor="?attr/unilifeSurface"
-                    app:cardCornerRadius="14dp"
+                    app:cardCornerRadius="18dp"
                     app:cardElevation="0dp"
                     app:strokeColor="?attr/unilifeCardStroke"
                     app:strokeWidth="1dp">
@@ -420,17 +478,26 @@
                         android:orientation="horizontal"
                         android:padding="14dp">
 
-                        <ImageView
-                            android:layout_width="28dp"
-                            android:layout_height="28dp"
-                            android:contentDescription="@string/home_util_note"
-                            android:src="@drawable/ic_nav_note"
-                            app:tint="?attr/unilifeStatusWarning" />
+                        <FrameLayout
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:background="@drawable/bg_icon_squircle_warning"
+                            android:padding="9dp">
+
+                            <ImageView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:contentDescription="@string/home_util_note"
+                                android:src="@drawable/ic_nav_note"
+                                app:tint="?attr/unilifeStatusWarning" />
+                        </FrameLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="10dp"
+                            android:layout_marginStart="11dp"
+                            android:ellipsize="end"
+                            android:maxLines="1"
                             android:text="@string/home_util_note"
                             android:textColor="?attr/unilifeTextPrimary"
                             android:textSize="14sp"
@@ -479,7 +546,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="18dp"
                 android:background="@drawable/bg_card_rounded"
-                android:padding="14dp"
+                android:padding="16dp"
                 android:text="@string/home_upcoming_deadlines_empty"
                 android:textColor="?attr/unilifeTextSecondary"
                 android:textSize="14sp"
@@ -489,7 +556,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="12dp"
                 android:layout_marginBottom="8dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
@@ -525,7 +592,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_card_rounded"
-                android:padding="14dp"
+                android:padding="16dp"
                 android:text="@string/home_pinned_notes_empty"
                 android:textColor="?attr/unilifeTextSecondary"
                 android:textSize="14sp"

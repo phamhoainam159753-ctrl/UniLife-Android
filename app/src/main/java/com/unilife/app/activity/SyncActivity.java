@@ -47,6 +47,7 @@ public class SyncActivity extends AppCompatActivity {
     private SyncPrefs syncPrefs;
     private String appliedThemeKey;
     private boolean autoSyncOnStartPending;
+    private boolean isUpdatingAutoSyncSwitch = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -100,7 +101,9 @@ public class SyncActivity extends AppCompatActivity {
         btnLogout = findViewById(R.id.btnSyncLogout);
         btnDeleteAccount = findViewById(R.id.btnSyncDeleteAccount);
 
+        isUpdatingAutoSyncSwitch = true;
         swAutoSync.setChecked(syncPrefs.isAutoSyncEnabled());
+        isUpdatingAutoSyncSwitch = false;
     }
 
     private void setupActions() {
@@ -109,8 +112,11 @@ public class SyncActivity extends AppCompatActivity {
         findViewById(R.id.btnSyncChangeTheme).setOnClickListener(v -> ThemeManager.showThemePickerDialog(this));
 
         swAutoSync.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isUpdatingAutoSyncSwitch) {
+                return;
+            }
             syncPrefs.setAutoSyncEnabled(isChecked);
-            if (isChecked && buttonView.isPressed() && syncManager.isNetworkAvailable()) {
+            if (isChecked && syncManager.isNetworkAvailable()) {
                 triggerManualSync();
             }
         });

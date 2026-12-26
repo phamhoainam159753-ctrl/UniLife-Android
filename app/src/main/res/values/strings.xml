@@ -17,6 +17,11 @@
     <string name="home_sync_synced_badge">Đã đồng bộ lúc %1$s</string>
     <string name="home_sync_ready_badge">Đã đăng nhập · Sẵn sàng đồng bộ</string>
     <string name="home_sync_desc">Đồng bộ đám mây</string>
+    <string name="home_reminder_desc">Cài đặt nhắc lịch</string>
+    <string name="app_version_footer">UniLife · Phiên bản 1.0</string>
+    <string name="note_template_body_lecture">1. Mục tiêu bài học:\n- \n\n2. Ý chính:\n- \n\n3. Câu hỏi cần hỏi:\n- </string>
+    <string name="note_template_body_exam">1. Trọng tâm ôn thi:\n- \n\n2. Công thức / Khái niệm cần nhớ:\n- \n\n3. Dạng bài tập luyện thêm:\n- </string>
+    <string name="note_template_body_meeting">1. Thành viên tham gia:\n- \n\n2. Nội dung thảo luận:\n- \n\n3. Phân công &amp; Hạn hoàn thành:\n- </string>
     <string name="home_next_schedule_title">Lịch học tiếp theo</string>
     <string name="home_next_schedule_empty">Chưa có lịch học nào</string>
     <string name="home_next_schedule_empty_hint">Chạm vào Lịch học để thêm thời khóa biểu tuần của bạn</string>

@@ -78,10 +78,11 @@
                     android:padding="18dp">
 
                     <ImageView
-                        android:layout_width="52dp"
-                        android:layout_height="52dp"
+                        android:layout_width="76dp"
+                        android:layout_height="76dp"
                         android:contentDescription="@string/logo_content_desc"
-                        android:src="@drawable/ic_unilife_logo" />
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/img_unilife_logo" />
 
                     <TextView
                         android:layout_width="wrap_content"

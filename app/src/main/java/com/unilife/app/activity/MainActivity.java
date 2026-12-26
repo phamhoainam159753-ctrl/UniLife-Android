@@ -80,7 +80,7 @@ public class MainActivity extends AppCompatActivity {
         setupNavigationAndActions();
         ReminderNotificationHelper.ensureChannels(this);
         requestNotificationPermissionIfNeeded();
-        ReminderScheduler.scheduleDailyDigest(this);
+        ReminderScheduler.rescheduleAll(this);
     }
 
     @Override
@@ -119,6 +119,7 @@ public class MainActivity extends AppCompatActivity {
     private void setupNavigationAndActions() {
         NavHelper.setupBottomNav(this, NavHelper.TAB_HOME);
 
+        findViewById(R.id.btnHomeReminder).setOnClickListener(v -> ReminderSettingsDialogHelper.show(this));
         findViewById(R.id.btnHomeTheme).setOnClickListener(v -> ThemeManager.showThemePickerDialog(this));
         tvHomeThemeBadge.setOnClickListener(v -> ThemeManager.showThemePickerDialog(this));
         findViewById(R.id.btnHomeSync).setOnClickListener(v -> openSyncOrAuthScreen());
@@ -162,7 +163,7 @@ public class MainActivity extends AppCompatActivity {
         int todayDow = DateTimeUtils.getCurrentDayOfWeek();
         String nowHHmm = DateTimeUtils.getCurrentTimeHHmm();
         String todayDisplay = DateTimeUtils.formatDisplayDate(DateTimeUtils.getTodayIsoDate());
-        tvHomeDateSubtitle.setText(DateTimeUtils.getDayOfWeekLabel(todayDow) + " · " + todayDisplay);
+        tvHomeDateSubtitle.setText(DateTimeUtils.getDayOfWeekLabel(this, todayDow) + " · " + todayDisplay);
 
         tvHomeThemeBadge.setText(ThemeManager.getCurrentThemeTitleRes(this));
         refreshSyncBadge();
@@ -217,11 +218,15 @@ public class MainActivity extends AppCompatActivity {
                 && next.getStartTime().compareTo(nowHHmm) > 0;
         tvNextScheduleDayBadge.setText(isLaterToday
                 ? getString(R.string.home_today_label)
-                : DateTimeUtils.getDayOfWeekLabel(next.getDayOfWeek()));
+                : DateTimeUtils.getDayOfWeekLabel(this, next.getDayOfWeek()));
 
         int accentColor = UiUtils.parseColorSafe(next.getColorHex(),
-                ThemeManager.resolveColor(this, R.attr.unilifePrimary));
-        viewNextScheduleColor.setBackgroundColor(accentColor);
+                ContextCompat.getColor(this, R.color.surface_white));
+        android.graphics.drawable.GradientDrawable bar = new android.graphics.drawable.GradientDrawable();
+        bar.setShape(android.graphics.drawable.GradientDrawable.RECTANGLE);
+        bar.setCornerRadius(getResources().getDisplayMetrics().density * 4f);
+        bar.setColor(accentColor);
+        viewNextScheduleColor.setBackground(bar);
         tvNextScheduleSubject.setText(next.getSubjectName());
         tvNextScheduleTime.setText(getString(R.string.schedule_time_range,
                 next.getStartTime(), next.getEndTime()));

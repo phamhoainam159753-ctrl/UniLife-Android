@@ -89,6 +89,8 @@ public class GpaUtilsTest {
         assertFalse(GpaUtils.isValidScore10(10.5));
 
         assertTrue(GpaUtils.isValidCredits(1));
+        assertTrue(GpaUtils.isValidCredits(100));
         assertFalse(GpaUtils.isValidCredits(0));
+        assertFalse(GpaUtils.isValidCredits(101));
     }
 }

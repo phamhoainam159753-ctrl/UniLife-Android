@@ -38,7 +38,7 @@
             android:text="@string/note_add_btn"
             android:textAllCaps="false"
             android:textSize="13sp"
-            app:cornerRadius="10dp" />
+            app:cornerRadius="999dp" />
     </LinearLayout>
 
     <View
@@ -59,8 +59,8 @@
         <androidx.appcompat.widget.SearchView
             android:id="@+id/searchViewNotes"
             android:layout_width="match_parent"
-            android:layout_height="42dp"
-            android:background="@drawable/bg_day_unselected"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_search_pill"
             app:iconifiedByDefault="false"
             app:queryBackground="@android:color/transparent"
             app:queryHint="@string/note_search_hint" />

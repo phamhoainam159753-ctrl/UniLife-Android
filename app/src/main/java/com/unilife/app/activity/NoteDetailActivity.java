@@ -42,7 +42,7 @@ public class NoteDetailActivity extends AppCompatActivity
     public static final String EXTRA_TEMPLATE_TYPE = "extra_template_type";
 
     private static final String[] PASTEL_COLORS = {
-            "#FFFFFF", "#FFF9C4", "#E8F5E9", "#E3F2FD", "#FCE4EC"
+            "#FFFFFF", "#FBF3DB", "#EDF3EC", "#E7F3F8", "#F9EEF3"
     };
 
     private NoteDao noteDao;
@@ -57,7 +57,10 @@ public class NoteDetailActivity extends AppCompatActivity
     private AutoCompleteTextView actvSubjectTag;
     private EditText edtContent;
     private EditText edtChecklistInput;
+    private TextView tvNoteColorLabel;
+    private TextView tvNoteChecklistTitle;
     private TextView tvChecklistProgress;
+    private TextView tvChecklistEmpty;
     private ListView lvChecklists;
 
     private ChecklistAdapter checklistAdapter;
@@ -90,6 +93,14 @@ public class NoteDetailActivity extends AppCompatActivity
         renderNoteToForm();
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (ThemeManager.syncThemeIfChanged(this, appliedThemeKey)) {
+            return;
+        }
+    }
+
     private void bindViews() {
         rootNoteDetail = findViewById(R.id.rootNoteDetail);
         tvHeader = findViewById(R.id.tvNoteDetailHeader);
@@ -99,7 +110,10 @@ public class NoteDetailActivity extends AppCompatActivity
         actvSubjectTag = findViewById(R.id.actvNoteSubjectTag);
         edtContent = findViewById(R.id.edtNoteContent);
         edtChecklistInput = findViewById(R.id.edtChecklistInput);
+        tvNoteColorLabel = findViewById(R.id.tvNoteColorLabel);
+        tvNoteChecklistTitle = findViewById(R.id.tvNoteChecklistTitle);
         tvChecklistProgress = findViewById(R.id.tvChecklistProgress);
+        tvChecklistEmpty = findViewById(R.id.tvChecklistEmpty);
         lvChecklists = findViewById(R.id.lvNoteChecklists);
 
         lvChecklists.setEmptyView(findViewById(R.id.tvChecklistEmpty));
@@ -128,7 +142,7 @@ public class NoteDetailActivity extends AppCompatActivity
         currentNote.setSyncId(UUID.randomUUID().toString());
         String templateType = getIntent().getStringExtra(EXTRA_TEMPLATE_TYPE);
         currentNote.setTemplateType(templateType);
-        currentNote.setContent(NoteTemplateUtils.getTemplateContent(templateType));
+        currentNote.setContent(NoteTemplateUtils.getTemplateContent(this, templateType));
         currentNote.setColorHex(Note.DEFAULT_COLOR_HEX);
     }
 
@@ -260,11 +274,34 @@ public class NoteDetailActivity extends AppCompatActivity
         rootNoteDetail.setBackgroundColor(isCustom
                 ? UiUtils.parseColorSafe(currentNote.getColorHex(), surface)
                 : surface);
-        int textColor = isCustom
+        int textPrimary = isCustom
                 ? ContextCompat.getColor(this, R.color.note_pastel_text)
                 : ThemeManager.resolveColor(this, R.attr.unilifeTextPrimary);
-        edtTitle.setTextColor(textColor);
-        edtContent.setTextColor(textColor);
+        int textSecondary = isCustom
+                ? ContextCompat.getColor(this, R.color.note_pastel_text_muted)
+                : ThemeManager.resolveColor(this, R.attr.unilifeTextSecondary);
+        int textMuted = isCustom
+                ? ContextCompat.getColor(this, R.color.note_pastel_text_muted)
+                : ThemeManager.resolveColor(this, R.attr.unilifeTextMuted);
+
+        edtTitle.setTextColor(textPrimary);
+        edtTitle.setHintTextColor(textMuted);
+        edtContent.setTextColor(textPrimary);
+        edtContent.setHintTextColor(textMuted);
+        actvSubjectTag.setTextColor(textPrimary);
+        actvSubjectTag.setHintTextColor(textMuted);
+        if (tvNoteColorLabel != null) {
+            tvNoteColorLabel.setTextColor(textSecondary);
+        }
+        if (tvNoteChecklistTitle != null) {
+            tvNoteChecklistTitle.setTextColor(textPrimary);
+        }
+        if (tvChecklistEmpty != null) {
+            tvChecklistEmpty.setTextColor(textSecondary);
+        }
+        if (checklistAdapter != null) {
+            checklistAdapter.setDarkTextOnLightBackground(isCustom);
+        }
     }
 
     private void addChecklistItem() {

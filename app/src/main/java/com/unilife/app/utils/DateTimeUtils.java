@@ -1,5 +1,9 @@
 package com.unilife.app.utils;
 
+import android.content.Context;
+
+import com.unilife.app.R;
+
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -79,6 +83,30 @@ public final class DateTimeUtils {
 
     public static int toUniLifeDayOfWeek(int calendarDayOfWeek) {
         return calendarDayOfWeek == Calendar.SUNDAY ? 8 : calendarDayOfWeek;
+    }
+
+    public static String getDayOfWeekLabel(Context context, int dayOfWeek) {
+        if (context == null) {
+            return getDayOfWeekLabel(dayOfWeek);
+        }
+        switch (dayOfWeek) {
+            case 2:
+                return context.getString(R.string.day_full_mon);
+            case 3:
+                return context.getString(R.string.day_full_tue);
+            case 4:
+                return context.getString(R.string.day_full_wed);
+            case 5:
+                return context.getString(R.string.day_full_thu);
+            case 6:
+                return context.getString(R.string.day_full_fri);
+            case 7:
+                return context.getString(R.string.day_full_sat);
+            case 8:
+                return context.getString(R.string.day_full_sun);
+            default:
+                return "";
+        }
     }
 
     public static String getDayOfWeekLabel(int dayOfWeek) {

@@ -125,7 +125,7 @@ public final class ReminderNotificationHelper {
                         buildSnoozePickerAction(context, TYPE_SCHEDULE, schedule.getId(),
                                 title, body, notifId));
 
-        NotificationManagerCompat.from(context).notify(notifId, builder.build());
+        safeNotify(context, notifId, builder.build());
     }
 
     public static void showDeadlineNotification(Context context, Deadline deadline) {
@@ -165,7 +165,7 @@ public final class ReminderNotificationHelper {
                         buildSnoozePickerAction(context, TYPE_DEADLINE, deadline.getId(),
                                 title, body, notifId));
 
-        NotificationManagerCompat.from(context).notify(notifId, builder.build());
+        safeNotify(context, notifId, builder.build());
     }
 
     public static void showSnoozedNotification(
@@ -199,7 +199,7 @@ public final class ReminderNotificationHelper {
                 .addAction(0, context.getString(R.string.reminder_action_snooze_more),
                         buildSnoozePickerAction(context, type, itemId, title, body, notifId));
 
-        NotificationManagerCompat.from(context).notify(notifId, builder.build());
+        safeNotify(context, notifId, builder.build());
     }
 
     public static void showDailyDigestNotification(
@@ -250,7 +250,20 @@ public final class ReminderNotificationHelper {
                 .setAutoCancel(true)
                 .setContentIntent(contentPi);
 
-        NotificationManagerCompat.from(context).notify(NOTIFICATION_ID_DIGEST, builder.build());
+        safeNotify(context, NOTIFICATION_ID_DIGEST, builder.build());
+    }
+
+    private static void safeNotify(Context context, int notifId, android.app.Notification notification) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+        try {
+            NotificationManagerCompat.from(context).notify(notifId, notification);
+        } catch (SecurityException ignored) {
+            // Người dùng đã thu hồi quyền thông báo trong lúc đang hiển thị
+        }
     }
 
     public static void cancelNotification(Context context, int notifId) {

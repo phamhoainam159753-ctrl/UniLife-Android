@@ -66,6 +66,14 @@ public class AuthActivity extends AppCompatActivity {
         setupActions();
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (ThemeManager.syncThemeIfChanged(this, appliedThemeKey)) {
+            return;
+        }
+    }
+
     private void bindViews() {
         edtEmail = findViewById(R.id.edtAuthEmail);
         edtPassword = findViewById(R.id.edtAuthPassword);

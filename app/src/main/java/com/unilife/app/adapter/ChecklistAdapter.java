@@ -33,11 +33,17 @@ public class ChecklistAdapter extends BaseAdapter {
     private final LayoutInflater inflater;
     private final List<NoteChecklist> items = new ArrayList<>();
     private final OnChecklistActionListener listener;
+    private boolean darkTextOnLightBg = false;
 
     public ChecklistAdapter(Context context, OnChecklistActionListener listener) {
         this.context = context;
         this.inflater = LayoutInflater.from(context);
         this.listener = listener;
+    }
+
+    public void setDarkTextOnLightBackground(boolean darkTextOnLightBg) {
+        this.darkTextOnLightBg = darkTextOnLightBg;
+        notifyDataSetChanged();
     }
 
     public void setItems(List<NoteChecklist> newItems) {
@@ -90,12 +96,18 @@ public class ChecklistAdapter extends BaseAdapter {
         });
 
         holder.tvText.setText(item.getItemText());
+        int primaryColor = darkTextOnLightBg
+                ? androidx.core.content.ContextCompat.getColor(context, R.color.note_pastel_text)
+                : ThemeManager.resolveColor(context, R.attr.unilifeTextPrimary);
+        int secondaryColor = darkTextOnLightBg
+                ? androidx.core.content.ContextCompat.getColor(context, R.color.note_pastel_text_muted)
+                : ThemeManager.resolveColor(context, R.attr.unilifeTextSecondary);
         if (checked) {
             holder.tvText.setPaintFlags(holder.tvText.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
-            holder.tvText.setTextColor(ThemeManager.resolveColor(context, R.attr.unilifeTextSecondary));
+            holder.tvText.setTextColor(secondaryColor);
         } else {
             holder.tvText.setPaintFlags(holder.tvText.getPaintFlags() & ~Paint.STRIKE_THRU_TEXT_FLAG);
-            holder.tvText.setTextColor(ThemeManager.resolveColor(context, R.attr.unilifeTextPrimary));
+            holder.tvText.setTextColor(primaryColor);
         }
 
         holder.btnDelete.setOnClickListener(v -> {

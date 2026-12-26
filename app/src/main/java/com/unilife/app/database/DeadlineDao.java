@@ -218,6 +218,27 @@ public class DeadlineDao {
         return result;
     }
 
+    /**
+     * Lấy danh sách tên môn học không trùng từ các bài tập đang hoạt động (hỗ trợ lọc môn FR-03.2).
+     */
+    public List<String> getDistinctSubjectNames() {
+        List<String> subjects = new ArrayList<>();
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor c = db.rawQuery(
+                "SELECT DISTINCT TRIM(" + UniLifeDbHelper.COL_SUBJECT_NAME + ")"
+                        + " FROM " + UniLifeDbHelper.TABLE_DEADLINES
+                        + " WHERE " + UniLifeDbHelper.COL_IS_DELETED + " = 0"
+                        + " AND " + UniLifeDbHelper.COL_SUBJECT_NAME + " IS NOT NULL"
+                        + " AND TRIM(" + UniLifeDbHelper.COL_SUBJECT_NAME + ") != ''"
+                        + " ORDER BY " + UniLifeDbHelper.COL_SUBJECT_NAME + " COLLATE NOCASE ASC",
+                null)) {
+            while (c.moveToNext()) {
+                subjects.add(c.getString(0));
+            }
+        }
+        return subjects;
+    }
+
     public int markSynced(String syncId) {
         return BaseDaoHelper.markSynced(
                 dbHelper.getWritableDatabase(), UniLifeDbHelper.TABLE_DEADLINES, syncId);
@@ -227,22 +248,26 @@ public class DeadlineDao {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         db.beginTransaction();
         try {
-            for (Deadline item : remoteList) {
-                long localUpdatedAt = BaseDaoHelper.getExistingUpdatedAt(
-                        db, UniLifeDbHelper.TABLE_DEADLINES, item.getSyncId());
-                if (localUpdatedAt == -1L) {
-                    item.setSyncStatus(BaseSyncModel.SYNC_STATUS_SYNCED);
-                    db.insert(UniLifeDbHelper.TABLE_DEADLINES, null, toContentValues(item));
-                } else if (item.getUpdatedAt() > localUpdatedAt) {
-                    item.setSyncStatus(BaseSyncModel.SYNC_STATUS_SYNCED);
-                    db.update(UniLifeDbHelper.TABLE_DEADLINES, toContentValues(item),
-                            UniLifeDbHelper.COL_SYNC_ID + " = ?",
-                            new String[]{item.getSyncId()});
-                }
-            }
+            upsertAllFromSync(db, remoteList);
             db.setTransactionSuccessful();
         } finally {
             db.endTransaction();
+        }
+    }
+
+    public void upsertAllFromSync(SQLiteDatabase db, List<Deadline> remoteList) {
+        for (Deadline item : remoteList) {
+            long localUpdatedAt = BaseDaoHelper.getExistingUpdatedAt(
+                    db, UniLifeDbHelper.TABLE_DEADLINES, item.getSyncId());
+            if (localUpdatedAt == -1L) {
+                item.setSyncStatus(BaseSyncModel.SYNC_STATUS_SYNCED);
+                db.insert(UniLifeDbHelper.TABLE_DEADLINES, null, toContentValues(item));
+            } else if (item.getUpdatedAt() > localUpdatedAt) {
+                item.setSyncStatus(BaseSyncModel.SYNC_STATUS_SYNCED);
+                db.update(UniLifeDbHelper.TABLE_DEADLINES, toContentValues(item),
+                        UniLifeDbHelper.COL_SYNC_ID + " = ?",
+                        new String[]{item.getSyncId()});
+            }
         }
     }
 

@@ -194,22 +194,29 @@ public class ScheduleDao {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         db.beginTransaction();
         try {
-            for (Schedule item : remoteList) {
-                long localUpdatedAt = BaseDaoHelper.getExistingUpdatedAt(
-                        db, UniLifeDbHelper.TABLE_SCHEDULES, item.getSyncId());
-                if (localUpdatedAt == -1L) {
-                    item.setSyncStatus(BaseSyncModel.SYNC_STATUS_SYNCED);
-                    db.insert(UniLifeDbHelper.TABLE_SCHEDULES, null, toContentValues(item));
-                } else if (item.getUpdatedAt() > localUpdatedAt) {
-                    item.setSyncStatus(BaseSyncModel.SYNC_STATUS_SYNCED);
-                    db.update(UniLifeDbHelper.TABLE_SCHEDULES, toContentValues(item),
-                            UniLifeDbHelper.COL_SYNC_ID + " = ?",
-                            new String[]{item.getSyncId()});
-                }
-            }
+            upsertAllFromSync(db, remoteList);
             db.setTransactionSuccessful();
         } finally {
             db.endTransaction();
+        }
+    }
+
+    /**
+     * Hợp nhất bản ghi vào transaction SQLite do caller quản lý (dùng cho Pull nguyên tử 5 bảng - NFR-05).
+     */
+    public void upsertAllFromSync(SQLiteDatabase db, List<Schedule> remoteList) {
+        for (Schedule item : remoteList) {
+            long localUpdatedAt = BaseDaoHelper.getExistingUpdatedAt(
+                    db, UniLifeDbHelper.TABLE_SCHEDULES, item.getSyncId());
+            if (localUpdatedAt == -1L) {
+                item.setSyncStatus(BaseSyncModel.SYNC_STATUS_SYNCED);
+                db.insert(UniLifeDbHelper.TABLE_SCHEDULES, null, toContentValues(item));
+            } else if (item.getUpdatedAt() > localUpdatedAt) {
+                item.setSyncStatus(BaseSyncModel.SYNC_STATUS_SYNCED);
+                db.update(UniLifeDbHelper.TABLE_SCHEDULES, toContentValues(item),
+                        UniLifeDbHelper.COL_SYNC_ID + " = ?",
+                        new String[]{item.getSyncId()});
+            }
         }
     }
 

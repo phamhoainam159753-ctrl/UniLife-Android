@@ -137,4 +137,22 @@ public class SyncMapperTest {
         missingNoteSync.put("itemText", "Test");
         assertNull(SyncMapper.noteChecklistFromMap("valid-chk-1", missingNoteSync));
     }
+
+    @Test
+    public void grade_creditsClampingMatchesRuleBoundaries() {
+        Grade low = new Grade("Môn A", 0, 7.5, "HK1");
+        low.setSyncId("grade-low");
+        low.setUpdatedAt(1000L);
+        assertEquals(1, ((Number) SyncMapper.toFirestoreMap(low).get("credits")).intValue());
+
+        Grade max = new Grade("Môn B", 100, 8.5, "HK1");
+        max.setSyncId("grade-max");
+        max.setUpdatedAt(1000L);
+        assertEquals(100, ((Number) SyncMapper.toFirestoreMap(max).get("credits")).intValue());
+
+        Grade over = new Grade("Môn C", 150, 9.0, "HK1");
+        over.setSyncId("grade-over");
+        over.setUpdatedAt(1000L);
+        assertEquals(1, ((Number) SyncMapper.toFirestoreMap(over).get("credits")).intValue());
+    }
 }

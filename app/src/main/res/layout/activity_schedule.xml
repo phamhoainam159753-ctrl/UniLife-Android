@@ -38,7 +38,7 @@
             android:text="@string/schedule_add_btn"
             android:textAllCaps="false"
             android:textSize="13sp"
-            app:cornerRadius="10dp" />
+            app:cornerRadius="999dp" />
     </LinearLayout>
 
     <View
@@ -58,8 +58,8 @@
         <TextView
             android:id="@+id/tabDayMon"
             android:layout_width="0dp"
-            android:layout_height="38dp"
-            android:layout_marginEnd="4dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="5dp"
             android:layout_weight="1"
             android:gravity="center"
             android:text="@string/day_short_mon"
@@ -69,8 +69,8 @@
         <TextView
             android:id="@+id/tabDayTue"
             android:layout_width="0dp"
-            android:layout_height="38dp"
-            android:layout_marginEnd="4dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="5dp"
             android:layout_weight="1"
             android:gravity="center"
             android:text="@string/day_short_tue"
@@ -80,8 +80,8 @@
         <TextView
             android:id="@+id/tabDayWed"
             android:layout_width="0dp"
-            android:layout_height="38dp"
-            android:layout_marginEnd="4dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="5dp"
             android:layout_weight="1"
             android:gravity="center"
             android:text="@string/day_short_wed"
@@ -91,8 +91,8 @@
         <TextView
             android:id="@+id/tabDayThu"
             android:layout_width="0dp"
-            android:layout_height="38dp"
-            android:layout_marginEnd="4dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="5dp"
             android:layout_weight="1"
             android:gravity="center"
             android:text="@string/day_short_thu"
@@ -102,8 +102,8 @@
         <TextView
             android:id="@+id/tabDayFri"
             android:layout_width="0dp"
-            android:layout_height="38dp"
-            android:layout_marginEnd="4dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="5dp"
             android:layout_weight="1"
             android:gravity="center"
             android:text="@string/day_short_fri"
@@ -113,8 +113,8 @@
         <TextView
             android:id="@+id/tabDaySat"
             android:layout_width="0dp"
-            android:layout_height="38dp"
-            android:layout_marginEnd="4dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="5dp"
             android:layout_weight="1"
             android:gravity="center"
             android:text="@string/day_short_sat"
@@ -124,7 +124,7 @@
         <TextView
             android:id="@+id/tabDaySun"
             android:layout_width="0dp"
-            android:layout_height="38dp"
+            android:layout_height="48dp"
             android:layout_weight="1"
             android:gravity="center"
             android:text="@string/day_short_sun"

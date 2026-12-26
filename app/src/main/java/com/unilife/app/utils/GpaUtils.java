@@ -20,7 +20,7 @@ public final class GpaUtils {
     }
 
     public static boolean isValidCredits(int credits) {
-        return credits >= 1;
+        return credits >= 1 && credits <= 100;
     }
 
     /**

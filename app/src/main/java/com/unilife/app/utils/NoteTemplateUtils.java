@@ -1,5 +1,8 @@
 package com.unilife.app.utils;
 
+import android.content.Context;
+
+import com.unilife.app.R;
 import com.unilife.app.model.Note;
 
 /**
@@ -8,6 +11,22 @@ import com.unilife.app.model.Note;
 public final class NoteTemplateUtils {
 
     private NoteTemplateUtils() {
+    }
+
+    public static String getTemplateContent(Context context, String templateType) {
+        if (context == null) {
+            return getTemplateContent(templateType);
+        }
+        if (Note.TEMPLATE_LECTURE.equals(templateType)) {
+            return context.getString(R.string.note_template_body_lecture);
+        }
+        if (Note.TEMPLATE_EXAM_REVIEW.equals(templateType)) {
+            return context.getString(R.string.note_template_body_exam);
+        }
+        if (Note.TEMPLATE_GROUP_MEETING.equals(templateType)) {
+            return context.getString(R.string.note_template_body_meeting);
+        }
+        return "";
     }
 
     public static String getTemplateContent(String templateType) {

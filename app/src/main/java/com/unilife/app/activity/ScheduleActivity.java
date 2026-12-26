@@ -242,21 +242,11 @@ public class ScheduleActivity extends AppCompatActivity implements ScheduleAdapt
 
         String subjectName = schedule.getSubjectName();
         tvTitle.setText(subjectName);
-        tvMeta.setText(DateTimeUtils.getDayOfWeekLabel(schedule.getDayOfWeek())
+        tvMeta.setText(DateTimeUtils.getDayOfWeekLabel(this, schedule.getDayOfWeek())
                 + " · " + getString(R.string.schedule_time_range,
                 schedule.getStartTime(), schedule.getEndTime()));
 
         List<Deadline> pendingDeadlines = deadlineDao.getPendingBySubject(subjectName);
-        if (pendingDeadlines.isEmpty()) {
-            addSimpleRow(llDeadlines, getString(R.string.subject_hub_no_deadlines), true);
-        } else {
-            for (Deadline d : pendingDeadlines) {
-                String line = "• " + d.getTitle() + " ("
-                        + DateTimeUtils.formatDisplayDate(d.getDueDate()) + ")";
-                addSimpleRow(llDeadlines, line, false);
-            }
-        }
-
         List<Note> linkedNotes = noteDao.getBySubjectTag(subjectName);
         AlertDialog hubDialog = new AlertDialog.Builder(this)
                 .setTitle(R.string.subject_hub_title)
@@ -265,6 +255,21 @@ public class ScheduleActivity extends AppCompatActivity implements ScheduleAdapt
                         NavHelper.navigateTo(this, DeadlineActivity.class))
                 .setNegativeButton(R.string.action_close, null)
                 .create();
+
+        if (pendingDeadlines.isEmpty()) {
+            addSimpleRow(llDeadlines, getString(R.string.subject_hub_no_deadlines), true);
+        } else {
+            for (Deadline d : pendingDeadlines) {
+                String line = "• " + d.getTitle() + " ("
+                        + DateTimeUtils.formatDisplayDate(d.getDueDate()) + ")";
+                TextView row = addSimpleRow(llDeadlines, line, false);
+                row.setTextColor(ThemeManager.resolveColor(this, R.attr.unilifePrimary));
+                row.setOnClickListener(v -> {
+                    hubDialog.dismiss();
+                    NavHelper.navigateTo(this, DeadlineActivity.class);
+                });
+            }
+        }
 
         if (linkedNotes.isEmpty()) {
             addSimpleRow(llNotes, getString(R.string.subject_hub_no_notes), true);

@@ -1,16 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 1. Notion Light (Mặc định - SRS mục 3.2.1 + phong cách giấy ấm Notion) -->
-    <color name="primary">#5B4BDB</color>
-    <color name="primary_dark">#4637B8</color>
-    <color name="primary_light">#EAE8FC</color>
-    <color name="background_light">#F7F6F3</color>
+    <!-- 1. Dribbble Light (Mặc định: nền sáng xanh dịu nhẹ, đồng điệu logo UniLife mới) -->
+    <color name="primary">#3B5BDB</color>
+    <color name="primary_dark">#2B44B8</color>
+    <color name="primary_light">#EBF0FF</color>
+    <color name="background_light">#F6F8FC</color>
     <color name="surface_white">#FFFFFF</color>
-    <color name="divider">#E9E9E7</color>
-    <color name="card_stroke">#E9E9E7</color>
-    <color name="text_primary">#37352F</color>
-    <color name="text_secondary">#787774</color>
-    <color name="text_muted">#9B9A97</color>
+    <color name="divider">#E6EAF2</color>
+    <color name="card_stroke">#E6EAF2</color>
+    <color name="text_primary">#182230</color>
+    <color name="text_secondary">#5A6779</color>
+    <color name="text_muted">#94A3B8</color>
+
+    <!-- Màu nhấn đồng điệu với logo UniLife (xanh dương - ngọc - cam ấm) -->
+    <color name="brand_hero_start">#2B44B8</color>
+    <color name="brand_hero_center">#3B5BDB</color>
+    <color name="brand_hero_end">#0EA5E9</color>
+    <color name="brand_accent_orange">#F97316</color>
+    <color name="brand_accent_cyan">#06B6D4</color>
 
     <!-- Màu trạng thái Light -->
     <color name="status_success">#0F7B6C</color>
@@ -101,4 +108,5 @@
     <color name="note_pastel_blue">#E7F3F8</color>
     <color name="note_pastel_pink">#F9EEF3</color>
     <color name="note_pastel_text">#37352F</color>
+    <color name="note_pastel_text_muted">#62605B</color>
 </resources>

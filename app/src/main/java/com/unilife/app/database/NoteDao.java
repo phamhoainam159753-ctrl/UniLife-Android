@@ -200,22 +200,26 @@ public class NoteDao {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         db.beginTransaction();
         try {
-            for (Note item : remoteList) {
-                long localUpdatedAt = BaseDaoHelper.getExistingUpdatedAt(
-                        db, UniLifeDbHelper.TABLE_NOTES, item.getSyncId());
-                if (localUpdatedAt == -1L) {
-                    item.setSyncStatus(BaseSyncModel.SYNC_STATUS_SYNCED);
-                    db.insert(UniLifeDbHelper.TABLE_NOTES, null, toContentValues(item));
-                } else if (item.getUpdatedAt() > localUpdatedAt) {
-                    item.setSyncStatus(BaseSyncModel.SYNC_STATUS_SYNCED);
-                    db.update(UniLifeDbHelper.TABLE_NOTES, toContentValues(item),
-                            UniLifeDbHelper.COL_SYNC_ID + " = ?",
-                            new String[]{item.getSyncId()});
-                }
-            }
+            upsertAllFromSync(db, remoteList);
             db.setTransactionSuccessful();
         } finally {
             db.endTransaction();
+        }
+    }
+
+    public void upsertAllFromSync(SQLiteDatabase db, List<Note> remoteList) {
+        for (Note item : remoteList) {
+            long localUpdatedAt = BaseDaoHelper.getExistingUpdatedAt(
+                    db, UniLifeDbHelper.TABLE_NOTES, item.getSyncId());
+            if (localUpdatedAt == -1L) {
+                item.setSyncStatus(BaseSyncModel.SYNC_STATUS_SYNCED);
+                db.insert(UniLifeDbHelper.TABLE_NOTES, null, toContentValues(item));
+            } else if (item.getUpdatedAt() > localUpdatedAt) {
+                item.setSyncStatus(BaseSyncModel.SYNC_STATUS_SYNCED);
+                db.update(UniLifeDbHelper.TABLE_NOTES, toContentValues(item),
+                        UniLifeDbHelper.COL_SYNC_ID + " = ?",
+                        new String[]{item.getSyncId()});
+            }
         }
     }
 

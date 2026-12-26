@@ -114,22 +114,26 @@ public class GradeDao {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         db.beginTransaction();
         try {
-            for (Grade item : remoteList) {
-                long localUpdatedAt = BaseDaoHelper.getExistingUpdatedAt(
-                        db, UniLifeDbHelper.TABLE_GRADES, item.getSyncId());
-                if (localUpdatedAt == -1L) {
-                    item.setSyncStatus(BaseSyncModel.SYNC_STATUS_SYNCED);
-                    db.insert(UniLifeDbHelper.TABLE_GRADES, null, toContentValues(item));
-                } else if (item.getUpdatedAt() > localUpdatedAt) {
-                    item.setSyncStatus(BaseSyncModel.SYNC_STATUS_SYNCED);
-                    db.update(UniLifeDbHelper.TABLE_GRADES, toContentValues(item),
-                            UniLifeDbHelper.COL_SYNC_ID + " = ?",
-                            new String[]{item.getSyncId()});
-                }
-            }
+            upsertAllFromSync(db, remoteList);
             db.setTransactionSuccessful();
         } finally {
             db.endTransaction();
+        }
+    }
+
+    public void upsertAllFromSync(SQLiteDatabase db, List<Grade> remoteList) {
+        for (Grade item : remoteList) {
+            long localUpdatedAt = BaseDaoHelper.getExistingUpdatedAt(
+                    db, UniLifeDbHelper.TABLE_GRADES, item.getSyncId());
+            if (localUpdatedAt == -1L) {
+                item.setSyncStatus(BaseSyncModel.SYNC_STATUS_SYNCED);
+                db.insert(UniLifeDbHelper.TABLE_GRADES, null, toContentValues(item));
+            } else if (item.getUpdatedAt() > localUpdatedAt) {
+                item.setSyncStatus(BaseSyncModel.SYNC_STATUS_SYNCED);
+                db.update(UniLifeDbHelper.TABLE_GRADES, toContentValues(item),
+                        UniLifeDbHelper.COL_SYNC_ID + " = ?",
+                        new String[]{item.getSyncId()});
+            }
         }
     }
 

@@ -49,7 +49,7 @@
             android:text="@string/deadline_add_btn"
             android:textAllCaps="false"
             android:textSize="13sp"
-            app:cornerRadius="10dp" />
+            app:cornerRadius="999dp" />
     </LinearLayout>
 
     <View
@@ -57,14 +57,20 @@
         android:layout_height="1dp"
         android:background="?attr/unilifeDivider" />
 
-    <!-- Bộ lọc trạng thái (FR-03.2) -->
+    <!-- Bộ lọc trạng thái dạng Segmented Pill (FR-03.2) -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="?attr/unilifeSurface"
-        android:baselineAligned="false"
-        android:orientation="horizontal"
-        android:padding="10dp">
+        android:padding="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_segmented_container"
+            android:baselineAligned="false"
+            android:orientation="horizontal"
+            android:padding="4dp">
 
         <TextView
             android:id="@+id/tabStatusAll"
@@ -108,6 +114,7 @@
             android:text="@string/deadline_filter_done"
             android:textSize="12sp"
             android:textStyle="bold" />
+        </LinearLayout>
     </LinearLayout>
 
     <!-- Nhãn bộ lọc phụ đang kích hoạt (Ưu tiên / Môn học) -->

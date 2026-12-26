@@ -6,7 +6,7 @@
     android:layout_height="wrap_content"
     android:descendantFocusability="blocksDescendants"
     app:cardBackgroundColor="?attr/unilifeSurface"
-    app:cardCornerRadius="14dp"
+    app:cardCornerRadius="18dp"
     app:cardElevation="0dp"
     app:strokeColor="?attr/unilifeCardStroke"
     app:strokeWidth="1dp">

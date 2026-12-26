@@ -54,4 +54,17 @@ public class DateTimeUtilsTest {
         assertEquals(7, fallback[0]);
         assertEquals(0, fallback[1]);
     }
+
+    @Test
+    public void formatDisplayDate_handlesEmptyAndInvalidSafely() {
+        assertEquals("", DateTimeUtils.formatDisplayDate(null));
+        assertEquals("", DateTimeUtils.formatDisplayDate("   "));
+        assertEquals("not-a-date", DateTimeUtils.formatDisplayDate("not-a-date"));
+    }
+
+    @Test
+    public void toUniLifeDayOfWeek_mapsSaturdayAndThursday() {
+        assertEquals(5, DateTimeUtils.toUniLifeDayOfWeek(Calendar.THURSDAY));
+        assertEquals(7, DateTimeUtils.toUniLifeDayOfWeek(Calendar.SATURDAY));
+    }
 }

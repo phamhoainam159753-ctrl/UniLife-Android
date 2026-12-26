@@ -27,11 +27,14 @@ import com.unilife.app.database.GradeDao;
 import com.unilife.app.database.NoteChecklistDao;
 import com.unilife.app.database.NoteDao;
 import com.unilife.app.database.ScheduleDao;
+import com.unilife.app.database.UniLifeDbHelper;
 import com.unilife.app.model.Deadline;
 import com.unilife.app.model.Grade;
 import com.unilife.app.model.Note;
 import com.unilife.app.model.NoteChecklist;
 import com.unilife.app.model.Schedule;
+import com.unilife.app.reminder.ReminderScheduler;
+import android.database.sqlite.SQLiteDatabase;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -186,7 +189,9 @@ public class FirebaseSyncManager {
     }
 
     /**
-     * Thực hiện đồng bộ hai chiều: Push bản ghi PENDING lên Firestore rồi Pull & hợp nhất Last-Write-Wins (BR-08).
+     * Thực hiện đồng bộ hai chiều theo đúng BR-08 (Last-Write-Wins):
+     * Pull & hợp nhất bản ghi mới hơn từ đám mây trong 1 transaction nguyên tử (NFR-05),
+     * sau đó mới Push các bản ghi PENDING còn mới hơn cục bộ lên Firestore.
      */
     public void syncNow(SyncCallback callback) {
         FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
@@ -215,8 +220,8 @@ public class FirebaseSyncManager {
                         .collection(SyncMapper.COLLECTION_USERS)
                         .document(uid);
 
-                int pushedCount = pushPendingRecords(userRoot);
                 int pulledCount = pullAndMergeRecords(userRoot);
+                int pushedCount = pushPendingRecords(userRoot);
 
                 long now = System.currentTimeMillis();
                 syncPrefs.setLastSyncAt(uid, now);
@@ -459,12 +464,22 @@ public class FirebaseSyncManager {
             }
         }
 
-        // Hợp nhất trong các Transaction SQLite theo nguyên tắc Last-Write-Wins (NFR-05, BR-08)
-        scheduleDao.upsertAllFromSync(remoteSchedules);
-        deadlineDao.upsertAllFromSync(remoteDeadlines);
-        gradeDao.upsertAllFromSync(remoteGrades);
-        noteDao.upsertAllFromSync(remoteNotes);
-        checklistDao.upsertAllFromSync(remoteChecklists);
+        // Hợp nhất toàn bộ 5 bảng trong MỘT Transaction SQLite nguyên tử theo Last-Write-Wins (NFR-05, BR-08)
+        SQLiteDatabase db = UniLifeDbHelper.getInstance(appContext).getWritableDatabase();
+        db.beginTransaction();
+        try {
+            scheduleDao.upsertAllFromSync(db, remoteSchedules);
+            deadlineDao.upsertAllFromSync(db, remoteDeadlines);
+            gradeDao.upsertAllFromSync(db, remoteGrades);
+            noteDao.upsertAllFromSync(db, remoteNotes);
+            checklistDao.upsertAllFromSync(db, remoteChecklists);
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
+
+        // Đặt lại lịch nhắc cho các lịch học và deadline vừa đồng bộ về
+        ReminderScheduler.rescheduleAll(appContext);
 
         return remoteSchedules.size()
                 + remoteDeadlines.size()

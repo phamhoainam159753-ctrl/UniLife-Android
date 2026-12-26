@@ -30,6 +30,8 @@ import com.unilife.app.utils.ThemeManager;
 import com.unilife.app.utils.UiUtils;
 
 import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
 
 /**
  * MH-03: Màn hình Quản lý Deadline và nhiệm vụ học tập (FR-03, FR-07.1, BR-04, BR-07).
@@ -171,16 +173,20 @@ public class DeadlineActivity extends AppCompatActivity implements DeadlineAdapt
                     loadDeadlines();
                     return true;
                 });
-        List<String> subjects = scheduleDao.getDistinctSubjectNames();
-        for (int i = 0; i < subjects.size(); i++) {
-            final String subj = subjects.get(i);
-            subjectMenu.add(2, 201 + i, i + 1, subj)
+        Set<String> subjectSet = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+        subjectSet.addAll(scheduleDao.getDistinctSubjectNames());
+        subjectSet.addAll(deadlineDao.getDistinctSubjectNames());
+        int idx = 0;
+        for (String subj : subjectSet) {
+            final String chosen = subj;
+            subjectMenu.add(2, 201 + idx, idx + 1, chosen)
                     .setOnMenuItemClickListener(item -> {
-                        selectedSubject = subj;
+                        selectedSubject = chosen;
                         updateActiveFilterBanner();
                         loadDeadlines();
                         return true;
                     });
+            idx++;
         }
 
         menu.add(3, 300, 2, R.string.deadline_filter_clear)
@@ -325,7 +331,11 @@ public class DeadlineActivity extends AppCompatActivity implements DeadlineAdapt
             ReminderScheduler.scheduleForDeadline(this, target);
 
             dialog.dismiss();
-            loadDeadlines();
+            if (selectedStatus != null && !selectedStatus.equals(target.getStatus())) {
+                selectStatusTab(target.getStatus());
+            } else {
+                loadDeadlines();
+            }
             Toast.makeText(this, R.string.deadline_saved_success, Toast.LENGTH_SHORT).show();
         }));
 
