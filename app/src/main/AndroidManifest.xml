@@ -17,6 +17,11 @@
         android:theme="@style/Theme.UniLife">
 
         <activity
+            android:name=".activity.OnboardingActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".activity.MainActivity"
             android:exported="true"
             android:theme="@style/Theme.UniLife.Tab"

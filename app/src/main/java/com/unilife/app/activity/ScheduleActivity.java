@@ -38,7 +38,7 @@ import java.util.List;
 public class ScheduleActivity extends AppCompatActivity implements ScheduleAdapter.OnScheduleActionListener {
 
     private static final String[] SCHEDULE_COLORS = {
-            "#5B4BDB", "#10B981", "#F59E0B", "#EF4444", "#3B82F6", "#EC4899"
+            "#E8DDF7", "#DCECE3", "#F5DFDF", "#DFECF8", "#F5EEDB", "#E2E8F0"
     };
 
     private ScheduleDao scheduleDao;
@@ -47,6 +47,8 @@ public class ScheduleActivity extends AppCompatActivity implements ScheduleAdapt
 
     private ScheduleAdapter adapter;
     private TextView[] dayTabs;
+    private TextView tvMonthYear;
+    private int[] weekDayNumbers = new int[7];
     private int selectedDayOfWeek;
     private String appliedThemeKey;
 
@@ -78,6 +80,30 @@ public class ScheduleActivity extends AppCompatActivity implements ScheduleAdapt
     private void setupViews() {
         NavHelper.setupBottomNav(this, NavHelper.TAB_SCHEDULE);
 
+        tvMonthYear = findViewById(R.id.tvScheduleMonthYear);
+        java.util.Calendar cal = java.util.Calendar.getInstance();
+        int month = cal.get(java.util.Calendar.MONTH) + 1;
+        int year = cal.get(java.util.Calendar.YEAR);
+        if (tvMonthYear != null) {
+            tvMonthYear.setText("Tháng " + month + ", " + year);
+        }
+        int offsetFromMonday = (cal.get(java.util.Calendar.DAY_OF_WEEK) + 5) % 7;
+        cal.add(java.util.Calendar.DAY_OF_MONTH, -offsetFromMonday);
+        for (int i = 0; i < 7; i++) {
+            weekDayNumbers[i] = cal.get(java.util.Calendar.DAY_OF_MONTH);
+            cal.add(java.util.Calendar.DAY_OF_MONTH, 1);
+        }
+
+        String[] shortNames = {
+                getString(R.string.day_short_mon),
+                getString(R.string.day_short_tue),
+                getString(R.string.day_short_wed),
+                getString(R.string.day_short_thu),
+                getString(R.string.day_short_fri),
+                getString(R.string.day_short_sat),
+                getString(R.string.day_short_sun)
+        };
+
         dayTabs = new TextView[]{
                 findViewById(R.id.tabDayMon),
                 findViewById(R.id.tabDayTue),
@@ -89,6 +115,7 @@ public class ScheduleActivity extends AppCompatActivity implements ScheduleAdapt
         };
         for (int i = 0; i < dayTabs.length; i++) {
             final int dayValue = i + 2;
+            dayTabs[i].setText(shortNames[i] + "\n" + weekDayNumbers[i]);
             dayTabs[i].setOnClickListener(v -> selectDayTab(dayValue));
         }
 
@@ -106,14 +133,16 @@ public class ScheduleActivity extends AppCompatActivity implements ScheduleAdapt
 
     private void selectDayTab(int dayOfWeek) {
         selectedDayOfWeek = dayOfWeek;
-        int selectedText = getColor(R.color.surface_white);
-        int textPrimary = ThemeManager.resolveColor(this, R.attr.unilifeTextPrimary);
+        int selectedText = getColor(R.color.text_primary);
+        int unselectedText = getColor(R.color.text_secondary);
 
         for (int i = 0; i < dayTabs.length; i++) {
             boolean isSelected = (i + 2) == dayOfWeek;
             dayTabs[i].setBackgroundResource(isSelected
                     ? R.drawable.bg_day_selected : R.drawable.bg_day_unselected);
-            dayTabs[i].setTextColor(isSelected ? selectedText : textPrimary);
+            dayTabs[i].setTextColor(isSelected ? selectedText : unselectedText);
+            dayTabs[i].setTypeface(null, isSelected
+                    ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
         }
         loadSchedulesForSelectedDay();
     }

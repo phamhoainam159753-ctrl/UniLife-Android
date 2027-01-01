@@ -5,6 +5,17 @@ plugins {
     id 'com.google.gms.google-services'
 }
 
+def keystorePropertiesFile = rootProject.file('keystore.properties')
+def keystoreProperties = new Properties()
+def hasTeamKeystore = false
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
+    def storeFilePath = keystoreProperties.getProperty('storeFile')
+    if (storeFilePath) {
+        hasTeamKeystore = rootProject.file(storeFilePath).exists()
+    }
+}
+
 android {
     namespace 'com.unilife.app'
     compileSdk 34
@@ -13,15 +24,35 @@ android {
         applicationId "com.unilife.app"
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName "1.0"
+        versionCode 4
+        versionName "1.3.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        if (hasTeamKeystore) {
+            team {
+                storeFile rootProject.file(keystoreProperties.getProperty('storeFile'))
+                storePassword keystoreProperties.getProperty('storePassword')
+                keyAlias keystoreProperties.getProperty('keyAlias')
+                keyPassword keystoreProperties.getProperty('keyPassword')
+            }
+        }
+    }
+
     buildTypes {
+        debug {
+            if (hasTeamKeystore) {
+                signingConfig signingConfigs.team
+            }
+        }
         release {
-            minifyEnabled false
+            if (hasTeamKeystore) {
+                signingConfig signingConfigs.team
+            }
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }

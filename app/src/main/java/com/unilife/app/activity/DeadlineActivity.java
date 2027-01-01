@@ -119,14 +119,13 @@ public class DeadlineActivity extends AppCompatActivity implements DeadlineAdapt
         selectedStatus = status;
         String[] tabStatuses = {null, Deadline.STATUS_TODO, Deadline.STATUS_DOING, Deadline.STATUS_DONE};
         int white = getColor(R.color.surface_white);
-        int textPrimary = ThemeManager.resolveColor(this, R.attr.unilifeTextPrimary);
+        int textSecondary = getColor(R.color.text_secondary);
 
         for (int i = 0; i < statusTabs.length; i++) {
             boolean isSelected = (status == null && tabStatuses[i] == null)
                     || (status != null && status.equals(tabStatuses[i]));
-            statusTabs[i].setBackgroundResource(isSelected
-                    ? R.drawable.bg_day_selected : R.drawable.bg_day_unselected);
-            statusTabs[i].setTextColor(isSelected ? white : textPrimary);
+            statusTabs[i].setBackgroundResource(isSelected ? R.drawable.bg_pill_dark : 0);
+            statusTabs[i].setTextColor(isSelected ? white : textSecondary);
         }
         loadDeadlines();
     }

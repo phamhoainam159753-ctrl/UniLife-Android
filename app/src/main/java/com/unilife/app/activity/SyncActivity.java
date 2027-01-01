@@ -36,7 +36,6 @@ public class SyncActivity extends AppCompatActivity {
     private TextView tvLastTime;
     private TextView tvPendingCount;
     private TextView tvDataSummary;
-    private TextView tvCurrentTheme;
     private SwitchCompat swAutoSync;
     private ProgressBar pbLoading;
     private MaterialButton btnSyncNow;
@@ -94,7 +93,6 @@ public class SyncActivity extends AppCompatActivity {
         tvLastTime = findViewById(R.id.tvSyncLastTime);
         tvPendingCount = findViewById(R.id.tvSyncPendingCount);
         tvDataSummary = findViewById(R.id.tvSyncDataSummary);
-        tvCurrentTheme = findViewById(R.id.tvSyncCurrentTheme);
         swAutoSync = findViewById(R.id.swAutoSync);
         pbLoading = findViewById(R.id.pbSyncLoading);
         btnSyncNow = findViewById(R.id.btnSyncNow);
@@ -108,8 +106,6 @@ public class SyncActivity extends AppCompatActivity {
 
     private void setupActions() {
         findViewById(R.id.btnSyncBack).setOnClickListener(v -> finish());
-        findViewById(R.id.cardSyncTheme).setOnClickListener(v -> ThemeManager.showThemePickerDialog(this));
-        findViewById(R.id.btnSyncChangeTheme).setOnClickListener(v -> ThemeManager.showThemePickerDialog(this));
 
         swAutoSync.setOnCheckedChangeListener((buttonView, isChecked) -> {
             if (isUpdatingAutoSyncSwitch) {
@@ -127,9 +123,6 @@ public class SyncActivity extends AppCompatActivity {
     }
 
     private void refreshSyncStatus() {
-        if (tvCurrentTheme != null) {
-            tvCurrentTheme.setText(ThemeManager.getCurrentThemeTitleRes(this));
-        }
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         if (user == null) {
             return;

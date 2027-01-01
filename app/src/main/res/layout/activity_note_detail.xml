@@ -5,7 +5,7 @@
     android:id="@+id/rootNoteDetail"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/unilifeSurface"
+    android:background="@color/background_light"
     android:orientation="vertical"
     tools:context=".activity.NoteDetailActivity">
 
@@ -13,72 +13,72 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/unilifeSurface"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="8dp"
-        android:paddingTop="8dp"
-        android:paddingEnd="12dp"
-        android:paddingBottom="8dp">
+        android:paddingStart="14dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="10dp">
 
         <ImageButton
             android:id="@+id/btnNoteBack"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:background="@drawable/bg_circle_white_btn"
             android:contentDescription="@string/nav_back"
-            android:padding="8dp"
+            android:padding="9dp"
             android:src="@drawable/ic_back"
-            app:tint="?attr/unilifeTextPrimary" />
+            app:tint="@color/text_primary" />
 
         <TextView
             android:id="@+id/tvNoteDetailHeader"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
+            android:layout_marginStart="10dp"
             android:layout_weight="1"
+            android:letterSpacing="-0.02"
             android:text="@string/note_detail_title_edit"
-            android:textColor="?attr/unilifeTextPrimary"
+            android:textColor="@color/text_primary"
             android:textSize="17sp"
             android:textStyle="bold" />
 
         <ImageButton
             android:id="@+id/btnNotePin"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_circle_white_btn"
             android:contentDescription="@string/note_pin_action"
-            android:padding="8dp"
+            android:padding="9dp"
             android:src="@drawable/ic_pin"
-            app:tint="?attr/unilifeTextSecondary" />
+            app:tint="@color/text_secondary" />
 
         <ImageButton
             android:id="@+id/btnNoteDelete"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_circle_white_btn"
             android:contentDescription="@string/note_delete_action"
-            android:padding="8dp"
+            android:padding="9dp"
             android:src="@drawable/ic_delete"
-            app:tint="?attr/unilifeStatusDanger" />
+            app:tint="@color/status_danger" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnNoteSave"
             android:layout_width="wrap_content"
-            android:layout_height="38dp"
-            android:layout_marginStart="6dp"
+            android:layout_height="40dp"
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:text="@string/note_save_btn"
             android:textAllCaps="false"
+            android:textColor="@color/surface_white"
             android:textSize="13sp"
-            app:cornerRadius="10dp" />
+            android:textStyle="bold"
+            app:backgroundTint="@color/primary_dark"
+            app:cornerRadius="999dp"
+            app:elevation="0dp" />
     </LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="?attr/unilifeDivider" />
 
     <!-- Vùng soạn thảo ghi chú và khối Checklist -->
     <ScrollView
@@ -86,13 +86,14 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:fillViewport="true">
+        android:fillViewport="true"
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="18dp">
 
             <EditText
                 android:id="@+id/edtNoteTitle"
@@ -103,8 +104,8 @@
                 android:inputType="textCapSentences"
                 android:paddingTop="6dp"
                 android:paddingBottom="10dp"
-                android:textColor="?attr/unilifeTextPrimary"
-                android:textColorHint="?attr/unilifeTextMuted"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_muted"
                 android:textSize="23sp"
                 android:textStyle="bold" />
 
@@ -113,19 +114,22 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:background="@drawable/bg_day_unselected"
+                android:background="@drawable/bg_pill_white"
                 android:completionThreshold="1"
                 android:hint="@string/note_field_subject_tag"
                 android:inputType="textCapSentences"
                 android:maxLines="1"
-                android:padding="10dp"
+                android:paddingStart="16dp"
+                android:paddingTop="11dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="11dp"
                 android:textSize="13sp" />
 
             <!-- Bảng chọn màu thẻ pastel -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="14dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -135,7 +139,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="10dp"
                     android:text="@string/note_field_color"
-                    android:textColor="?attr/unilifeTextSecondary"
+                    android:textColor="@color/text_secondary"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
@@ -150,9 +154,9 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:layout_marginTop="12dp"
-                android:layout_marginBottom="12dp"
-                android:background="?attr/unilifeDivider" />
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="14dp"
+                android:background="@color/divider" />
 
             <EditText
                 android:id="@+id/edtNoteContent"
@@ -164,7 +168,7 @@
                 android:inputType="textMultiLine|textCapSentences"
                 android:lineSpacingExtra="4dp"
                 android:minLines="5"
-                android:textColor="?attr/unilifeTextPrimary"
+                android:textColor="@color/text_primary"
                 android:textSize="15sp" />
 
             <View
@@ -172,7 +176,7 @@
                 android:layout_height="1dp"
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="14dp"
-                android:background="?attr/unilifeDivider" />
+                android:background="@color/divider" />
 
             <!-- Khu vực Khối Checklist (FR-06) -->
             <LinearLayout
@@ -187,7 +191,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/note_checklist_section"
-                    android:textColor="?attr/unilifeTextPrimary"
+                    android:textColor="@color/text_primary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
@@ -195,12 +199,12 @@
                     android:id="@+id/tvChecklistProgress"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_pill_rounded"
+                    android:background="@drawable/bg_pill_white"
                     android:paddingStart="10dp"
                     android:paddingTop="3dp"
                     android:paddingEnd="10dp"
                     android:paddingBottom="3dp"
-                    android:textColor="?attr/unilifePrimary"
+                    android:textColor="@color/primary"
                     android:textSize="12sp"
                     android:textStyle="bold"
                     android:visibility="gone" />
@@ -218,25 +222,32 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_day_unselected"
+                    android:background="@drawable/bg_pill_white"
                     android:hint="@string/note_checklist_input_hint"
                     android:imeOptions="actionDone"
                     android:inputType="textCapSentences"
                     android:maxLines="1"
-                    android:padding="10dp"
+                    android:paddingStart="16dp"
+                    android:paddingTop="11dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="11dp"
                     android:textSize="14sp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAddChecklistItem"
                     android:layout_width="wrap_content"
-                    android:layout_height="42dp"
+                    android:layout_height="44dp"
                     android:layout_marginStart="8dp"
                     android:insetTop="0dp"
                     android:insetBottom="0dp"
                     android:text="@string/note_checklist_add_btn"
                     android:textAllCaps="false"
+                    android:textColor="@color/surface_white"
                     android:textSize="13sp"
-                    app:cornerRadius="10dp" />
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/primary_dark"
+                    app:cornerRadius="999dp"
+                    app:elevation="0dp" />
             </LinearLayout>
 
             <ListView
@@ -244,7 +255,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:divider="?attr/unilifeDivider"
+                android:divider="@color/divider"
                 android:dividerHeight="1dp"
                 android:nestedScrollingEnabled="false" />
 
@@ -252,13 +263,12 @@
                 android:id="@+id/tvChecklistEmpty"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="12dp"
                 android:gravity="center"
                 android:padding="12dp"
                 android:text="@string/note_checklist_empty"
-                android:textColor="?attr/unilifeTextSecondary"
-                android:textSize="13sp"
-                android:visibility="gone" />
+                android:textColor="@color/text_muted"
+                android:textSize="13sp" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

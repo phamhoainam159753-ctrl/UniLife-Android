@@ -86,18 +86,22 @@ public final class NavHelper {
         }
 
         UiUtils.styleBottomNavTab(activity,
+                activity.findViewById(R.id.navCircleHome),
                 (ImageView) activity.findViewById(R.id.navIconHome),
                 (TextView) activity.findViewById(R.id.navLabelHome),
                 activeTab == TAB_HOME);
         UiUtils.styleBottomNavTab(activity,
+                activity.findViewById(R.id.navCircleSchedule),
                 (ImageView) activity.findViewById(R.id.navIconSchedule),
                 (TextView) activity.findViewById(R.id.navLabelSchedule),
                 activeTab == TAB_SCHEDULE);
         UiUtils.styleBottomNavTab(activity,
+                activity.findViewById(R.id.navCircleDeadline),
                 (ImageView) activity.findViewById(R.id.navIconDeadline),
                 (TextView) activity.findViewById(R.id.navLabelDeadline),
                 activeTab == TAB_DEADLINE);
         UiUtils.styleBottomNavTab(activity,
+                activity.findViewById(R.id.navCircleNote),
                 (ImageView) activity.findViewById(R.id.navIconNote),
                 (TextView) activity.findViewById(R.id.navLabelNote),
                 activeTab == TAB_NOTE);

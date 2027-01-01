@@ -1,160 +1,165 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/bottomNavContainer"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?attr/unilifeSurface"
-    android:elevation="0dp"
-    android:orientation="vertical">
+    android:background="@android:color/transparent"
+    android:clipToPadding="false"
+    android:paddingStart="20dp"
+    android:paddingTop="6dp"
+    android:paddingEnd="20dp"
+    android:paddingBottom="16dp">
 
-    <View
+    <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="?attr/unilifeDivider" />
+        android:layout_height="64dp"
+        app:cardBackgroundColor="@color/surface_white"
+        app:cardCornerRadius="32dp"
+        app:cardElevation="10dp"
+        app:strokeColor="@color/divider"
+        app:strokeWidth="1dp">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="66dp"
-        android:baselineAligned="false"
-        android:orientation="horizontal"
-        android:paddingStart="6dp"
-        android:paddingEnd="6dp">
-
-        <!-- Tab 1: Trang chủ (MH-01) -->
         <LinearLayout
-            android:id="@+id/navTabHome"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="?attr/selectableItemBackground"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:paddingTop="6dp"
-            android:paddingBottom="6dp">
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp">
 
-            <ImageView
-                android:id="@+id/navIconHome"
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:contentDescription="@string/nav_home"
-                android:src="@drawable/ic_nav_home"
-                app:tint="?attr/unilifeTextSecondary" />
+            <!-- Tab 1: Trang chủ (MH-01) -->
+            <FrameLayout
+                android:id="@+id/navTabHome"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true">
 
-            <TextView
-                android:id="@+id/navLabelHome"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:text="@string/nav_home"
-                android:textColor="?attr/unilifeTextSecondary"
-                android:textSize="11sp" />
+                <FrameLayout
+                    android:id="@+id/navCircleHome"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_gravity="center">
+
+                    <ImageView
+                        android:id="@+id/navIconHome"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/nav_home"
+                        android:src="@drawable/ic_nav_home"
+                        app:tint="@color/text_secondary" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/navLabelHome"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/nav_home"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <!-- Tab 2: Lịch học (MH-02) -->
+            <FrameLayout
+                android:id="@+id/navTabSchedule"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true">
+
+                <FrameLayout
+                    android:id="@+id/navCircleSchedule"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_gravity="center">
+
+                    <ImageView
+                        android:id="@+id/navIconSchedule"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/nav_schedule"
+                        android:src="@drawable/ic_nav_schedule"
+                        app:tint="@color/text_secondary" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/navLabelSchedule"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/nav_schedule"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <!-- Tab 3: Bài tập / Deadline (MH-03) -->
+            <FrameLayout
+                android:id="@+id/navTabDeadline"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true">
+
+                <FrameLayout
+                    android:id="@+id/navCircleDeadline"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_gravity="center">
+
+                    <ImageView
+                        android:id="@+id/navIconDeadline"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/nav_deadline"
+                        android:src="@drawable/ic_nav_deadline"
+                        app:tint="@color/text_secondary" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/navLabelDeadline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/nav_deadline"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <!-- Tab 4: Ghi chú (MH-05) -->
+            <FrameLayout
+                android:id="@+id/navTabNote"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true">
+
+                <FrameLayout
+                    android:id="@+id/navCircleNote"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_gravity="center">
+
+                    <ImageView
+                        android:id="@+id/navIconNote"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/nav_note"
+                        android:src="@drawable/ic_nav_note"
+                        app:tint="@color/text_secondary" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/navLabelNote"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/nav_note"
+                    android:visibility="gone" />
+            </FrameLayout>
         </LinearLayout>
-
-        <!-- Tab 2: Lịch học (MH-02) -->
-        <LinearLayout
-            android:id="@+id/navTabSchedule"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="?attr/selectableItemBackground"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:paddingTop="6dp"
-            android:paddingBottom="6dp">
-
-            <ImageView
-                android:id="@+id/navIconSchedule"
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:contentDescription="@string/nav_schedule"
-                android:src="@drawable/ic_nav_schedule"
-                app:tint="?attr/unilifeTextSecondary" />
-
-            <TextView
-                android:id="@+id/navLabelSchedule"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:text="@string/nav_schedule"
-                android:textColor="?attr/unilifeTextSecondary"
-                android:textSize="11sp" />
-        </LinearLayout>
-
-        <!-- Tab 3: Bài tập / Deadline (MH-03) -->
-        <LinearLayout
-            android:id="@+id/navTabDeadline"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="?attr/selectableItemBackground"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:paddingTop="6dp"
-            android:paddingBottom="6dp">
-
-            <ImageView
-                android:id="@+id/navIconDeadline"
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:contentDescription="@string/nav_deadline"
-                android:src="@drawable/ic_nav_deadline"
-                app:tint="?attr/unilifeTextSecondary" />
-
-            <TextView
-                android:id="@+id/navLabelDeadline"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:text="@string/nav_deadline"
-                android:textColor="?attr/unilifeTextSecondary"
-                android:textSize="11sp" />
-        </LinearLayout>
-
-        <!-- Tab 4: Ghi chú (MH-05) -->
-        <LinearLayout
-            android:id="@+id/navTabNote"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="?attr/selectableItemBackground"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:paddingTop="6dp"
-            android:paddingBottom="6dp">
-
-            <ImageView
-                android:id="@+id/navIconNote"
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:contentDescription="@string/nav_note"
-                android:src="@drawable/ic_nav_note"
-                app:tint="?attr/unilifeTextSecondary" />
-
-            <TextView
-                android:id="@+id/navLabelNote"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:text="@string/nav_note"
-                android:textColor="?attr/unilifeTextSecondary"
-                android:textSize="11sp" />
-        </LinearLayout>
-    </LinearLayout>
-</LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</FrameLayout>

@@ -1,112 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 1. Dribbble Light (Mặc định: nền sáng xanh dịu nhẹ, đồng điệu logo UniLife mới) -->
-    <color name="primary">#3B5BDB</color>
-    <color name="primary_dark">#2B44B8</color>
-    <color name="primary_light">#EBF0FF</color>
-    <color name="background_light">#F6F8FC</color>
+    <!-- Taskhive Pastel-Bento Design System (UniLife v2 UI) -->
+    <color name="primary">#2B124C</color>
+    <color name="primary_dark">#1E1E24</color>
+    <color name="primary_light">#E8DDF7</color>
+    <color name="accent_violet">#7C5DFA</color>
+    <color name="background_light">#F9FAFC</color>
     <color name="surface_white">#FFFFFF</color>
-    <color name="divider">#E6EAF2</color>
-    <color name="card_stroke">#E6EAF2</color>
-    <color name="text_primary">#182230</color>
-    <color name="text_secondary">#5A6779</color>
-    <color name="text_muted">#94A3B8</color>
+    <color name="divider">#ECEEF3</color>
+    <color name="card_stroke">#ECEEF3</color>
+    <color name="segmented_bg">#F1F2F7</color>
+    <color name="text_primary">#18181B</color>
+    <color name="text_secondary">#727580</color>
+    <color name="text_muted">#A1A5B2</color>
+    <color name="onboarding_subtitle">#D6C9EE</color>
 
-    <!-- Màu nhấn đồng điệu với logo UniLife (xanh dương - ngọc - cam ấm) -->
-    <color name="brand_hero_start">#2B44B8</color>
-    <color name="brand_hero_center">#3B5BDB</color>
-    <color name="brand_hero_end">#0EA5E9</color>
-    <color name="brand_accent_orange">#F97316</color>
-    <color name="brand_accent_cyan">#06B6D4</color>
+    <!-- Taskhive Pastel Card Surfaces & Matching Progress/Accent Fills -->
+    <color name="pastel_mint_bg">#DCECE3</color>
+    <color name="pastel_mint_accent">#5A9B7D</color>
+    <color name="pastel_lavender_bg">#E8DDF7</color>
+    <color name="pastel_lavender_accent">#7C5DFA</color>
+    <color name="pastel_rose_bg">#F5DFDF</color>
+    <color name="pastel_rose_accent">#BC6E75</color>
+    <color name="pastel_sky_bg">#DFECF8</color>
+    <color name="pastel_sky_accent">#5E8EC8</color>
+    <color name="pastel_cream_bg">#F5EEDB</color>
+    <color name="pastel_cream_accent">#C69249</color>
+    <color name="pastel_slate_bg">#E2E8F0</color>
 
-    <!-- Màu trạng thái Light -->
-    <color name="status_success">#0F7B6C</color>
-    <color name="status_success_bg">#EDF3EC</color>
-    <color name="status_warning">#D9730D</color>
-    <color name="status_warning_bg">#FAEBDD</color>
-    <color name="status_danger">#E03E3E</color>
-    <color name="status_danger_bg">#FDEBEC</color>
-    <color name="status_info_bg">#EEF2FF</color>
+    <!-- Progress track colors -->
+    <color name="progress_track_mint">#C7DED2</color>
+    <color name="progress_track_lavender">#D6C7EE</color>
+    <color name="progress_track_rose">#E8CACA</color>
+    <color name="progress_track_sky">#CADEF2</color>
 
-    <!-- 2. Notion Dark Mode -->
-    <color name="dark_primary">#7C6FF0</color>
-    <color name="dark_primary_dark">#191919</color>
-    <color name="dark_primary_light">#2D2947</color>
-    <color name="dark_background">#191919</color>
-    <color name="dark_surface">#202020</color>
-    <color name="dark_stroke">#2F2F2F</color>
-    <color name="dark_text_primary">#E6E6E4</color>
-    <color name="dark_text_secondary">#9B9A97</color>
-    <color name="dark_text_muted">#6F6E6B</color>
-    <color name="dark_success">#4DAB9A</color>
-    <color name="dark_success_bg">#1B302C</color>
-    <color name="dark_warning">#FFA344</color>
-    <color name="dark_warning_bg">#38291B</color>
-    <color name="dark_danger">#FF7369</color>
-    <color name="dark_danger_bg">#3B2121</color>
+    <!-- Màu trạng thái hài hòa với bảng pastel Taskhive -->
+    <color name="status_success">#2E7D5B</color>
+    <color name="status_success_bg">#DCECE3</color>
+    <color name="status_warning">#B87514</color>
+    <color name="status_warning_bg">#F5EEDB</color>
+    <color name="status_danger">#C04851</color>
+    <color name="status_danger_bg">#F5DFDF</color>
+    <color name="status_info_bg">#DFECF8</color>
 
-    <!-- 3. Thời tiết: Ngày Nắng (Sunny Weather) -->
-    <color name="sunny_primary">#D97706</color>
-    <color name="sunny_primary_dark">#FFFBF0</color>
-    <color name="sunny_primary_light">#FEF3C7</color>
-    <color name="sunny_background">#FFFBF0</color>
-    <color name="sunny_surface">#FFFFFF</color>
-    <color name="sunny_stroke">#F1E1B5</color>
-    <color name="sunny_text_primary">#3D2B1F</color>
-    <color name="sunny_text_secondary">#8C6D53</color>
-    <color name="sunny_text_muted">#B0957E</color>
-
-    <!-- 4. Thời tiết: Ngày Mưa (Rainy Weather) -->
-    <color name="rainy_primary">#0284C7</color>
-    <color name="rainy_primary_dark">#EEF4F8</color>
-    <color name="rainy_primary_light">#E0F2FE</color>
-    <color name="rainy_background">#EEF4F8</color>
-    <color name="rainy_surface">#F8FBFD</color>
-    <color name="rainy_stroke">#CBDCE8</color>
-    <color name="rainy_text_primary">#1E293B</color>
-    <color name="rainy_text_secondary">#5B7083</color>
-    <color name="rainy_text_muted">#8799A8</color>
-
-    <!-- 5. Phong cách IT (Terminal / IDE Dev) -->
-    <color name="it_primary">#238636</color>
-    <color name="it_primary_dark">#0D1117</color>
-    <color name="it_primary_light">#173322</color>
-    <color name="it_background">#0D1117</color>
-    <color name="it_surface">#161B22</color>
-    <color name="it_stroke">#30363D</color>
-    <color name="it_text_primary">#E6EDF3</color>
-    <color name="it_text_secondary">#8B949E</color>
-    <color name="it_text_muted">#6E7681</color>
-    <color name="it_success">#3FB950</color>
-    <color name="it_warning">#D29922</color>
-    <color name="it_danger">#F85149</color>
-
-    <!-- 6. Phong cách Game (Cyber Neon Arcade) -->
-    <color name="game_primary">#DB2777</color>
-    <color name="game_primary_dark">#0F0A1E</color>
-    <color name="game_primary_light">#3B154A</color>
-    <color name="game_background">#0F0A1E</color>
-    <color name="game_surface">#1A1233</color>
-    <color name="game_stroke">#4C1D95</color>
-    <color name="game_text_primary">#F5F3FF</color>
-    <color name="game_text_secondary">#B5A3F7</color>
-    <color name="game_text_muted">#7E6BB8</color>
-    <color name="game_success">#22D3EE</color>
-    <color name="game_success_bg">#112E3B</color>
-    <color name="game_warning">#FACC15</color>
-    <color name="game_warning_bg">#332B12</color>
-    <color name="game_danger">#FB7185</color>
-    <color name="game_danger_bg">#3D1626</color>
-
-    <!-- Màu thẻ môn học (Lịch học) -->
-    <color name="subject_blue">#3B82F6</color>
-    <color name="subject_pink">#EC4899</color>
-
-    <!-- Màu thẻ ghi chú pastel phong cách Notion (FR-05) -->
-    <color name="note_pastel_yellow">#FBF3DB</color>
-    <color name="note_pastel_green">#EDF3EC</color>
-    <color name="note_pastel_blue">#E7F3F8</color>
-    <color name="note_pastel_pink">#F9EEF3</color>
-    <color name="note_pastel_text">#37352F</color>
-    <color name="note_pastel_text_muted">#62605B</color>
+    <!-- Màu thẻ ghi chú pastel (FR-05) -->
+    <color name="note_pastel_yellow">#F5EEDB</color>
+    <color name="note_pastel_green">#DCECE3</color>
+    <color name="note_pastel_blue">#DFECF8</color>
+    <color name="note_pastel_pink">#F5DFDF</color>
+    <color name="note_pastel_lavender">#E8DDF7</color>
+    <color name="note_pastel_text">#18181B</color>
+    <color name="note_pastel_text_muted">#727580</color>
 </resources>

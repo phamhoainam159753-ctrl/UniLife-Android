@@ -4,47 +4,42 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/unilifeBackground"
+    android:background="@color/background_light"
     android:orientation="vertical"
     tools:context=".activity.SyncActivity">
 
-    <!-- Thanh tiêu đề -->
+    <!-- Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/unilifeSurface"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="8dp"
-        android:paddingTop="10dp"
-        android:paddingEnd="16dp"
+        android:paddingStart="16dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="18dp"
         android:paddingBottom="10dp">
 
         <ImageButton
             android:id="@+id/btnSyncBack"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:background="@drawable/bg_circle_white_btn"
             android:contentDescription="@string/nav_back"
-            android:padding="8dp"
+            android:padding="9dp"
             android:src="@drawable/ic_back"
-            app:tint="?attr/unilifeTextPrimary" />
+            app:tint="@color/text_primary" />
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
+            android:layout_marginStart="12dp"
             android:layout_weight="1"
+            android:letterSpacing="-0.02"
             android:text="@string/sync_screen_title"
-            android:textColor="?attr/unilifeTextPrimary"
-            android:textSize="18sp"
+            android:textColor="@color/text_primary"
+            android:textSize="19sp"
             android:textStyle="bold" />
     </LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="?attr/unilifeDivider" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -52,154 +47,149 @@
         android:layout_weight="1"
         android:clipToPadding="false"
         android:fillViewport="true"
-        android:padding="16dp">
+        android:padding="18dp"
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Thẻ thông tin tài khoản và trạng thái đồng bộ (SF-05) -->
-            <com.google.android.material.card.MaterialCardView
+            <!-- Deep Plum Hero: Tài khoản & Trạng thái đồng bộ -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="?attr/unilifeSurface"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="0dp"
-                app:strokeColor="?attr/unilifeCardStroke"
-                app:strokeWidth="1dp">
+                android:background="@drawable/bg_hero_plum"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sync_account_card_title"
+                    android:textColor="@color/onboarding_subtitle"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvSyncEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@color/surface_white"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvSyncStatusBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_pill_white"
+                    android:paddingStart="12dp"
+                    android:paddingTop="5dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="5dp"
+                    android:textColor="@color/primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="12dp"
+                    android:alpha="0.2"
+                    android:background="@color/surface_white" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="18dp">
+                    android:orientation="horizontal">
 
                     <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/sync_last_sync_label"
+                        android:textColor="@color/onboarding_subtitle"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tvSyncLastTime"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/sync_account_card_title"
-                        android:textColor="?attr/unilifeTextSecondary"
-                        android:textSize="12sp"
+                        android:textColor="@color/surface_white"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvSyncEmail"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:ellipsize="end"
-                        android:maxLines="1"
-                        android:textColor="?attr/unilifeTextPrimary"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvSyncStatusBadge"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:paddingStart="12dp"
-                        android:paddingTop="5dp"
-                        android:paddingEnd="12dp"
-                        android:paddingBottom="5dp"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginTop="14dp"
-                        android:layout_marginBottom="12dp"
-                        android:background="?attr/unilifeDivider" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="@string/sync_last_sync_label"
-                            android:textColor="?attr/unilifeTextSecondary"
-                            android:textSize="13sp" />
-
-                        <TextView
-                            android:id="@+id/tvSyncLastTime"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textColor="?attr/unilifeTextPrimary"
-                            android:textSize="13sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="@string/sync_pending_count_label"
-                            android:textColor="?attr/unilifeTextSecondary"
-                            android:textSize="13sp" />
-
-                        <TextView
-                            android:id="@+id/tvSyncPendingCount"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textColor="?attr/unilifePrimary"
-                            android:textSize="13sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/sync_data_summary_label"
-                            android:textColor="?attr/unilifeTextSecondary"
-                            android:textSize="12sp" />
-
-                        <TextView
-                            android:id="@+id/tvSyncDataSummary"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:textColor="?attr/unilifeTextPrimary"
-                            android:textSize="13sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/sync_pending_count_label"
+                        android:textColor="@color/onboarding_subtitle"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tvSyncPendingCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/surface_white"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/sync_data_summary_label"
+                        android:textColor="@color/onboarding_subtitle"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/tvSyncDataSummary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textColor="@color/surface_white"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
 
             <!-- Thẻ điều khiển đồng bộ -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="?attr/unilifeSurface"
-                app:cardCornerRadius="16dp"
+                app:cardBackgroundColor="@color/surface_white"
+                app:cardCornerRadius="24dp"
                 app:cardElevation="0dp"
-                app:strokeColor="?attr/unilifeCardStroke"
+                app:strokeColor="@color/divider"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="18dp">
+                    android:padding="20dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -218,7 +208,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/sync_auto_switch_title"
-                                android:textColor="?attr/unilifeTextPrimary"
+                                android:textColor="@color/text_primary"
                                 android:textSize="15sp"
                                 android:textStyle="bold" />
 
@@ -227,7 +217,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
                                 android:text="@string/sync_auto_switch_desc"
-                                android:textColor="?attr/unilifeTextSecondary"
+                                android:textColor="@color/text_secondary"
                                 android:textSize="12sp" />
                         </LinearLayout>
 
@@ -248,122 +238,62 @@
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnSyncNow"
                         android:layout_width="match_parent"
-                        android:layout_height="46dp"
+                        android:layout_height="52dp"
                         android:layout_marginTop="16dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
                         android:text="@string/sync_btn_now"
                         android:textAllCaps="false"
+                        android:textColor="@color/surface_white"
                         android:textSize="15sp"
                         android:textStyle="bold"
-                        app:cornerRadius="12dp"
+                        app:backgroundTint="@color/primary"
+                        app:cornerRadius="999dp"
+                        app:elevation="0dp"
                         app:icon="@drawable/ic_sync"
                         app:iconGravity="textStart" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Thẻ tùy chọn Giao diện (Notion / Thời tiết / IT / Game) -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardSyncTheme"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="?attr/unilifeSurface"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="0dp"
-                app:strokeColor="?attr/unilifeCardStroke"
-                app:strokeWidth="1dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="16dp">
-
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_marginEnd="12dp"
-                        android:contentDescription="@string/home_theme_desc"
-                        android:src="@drawable/ic_palette"
-                        app:tint="?attr/unilifePrimary" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="8dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/theme_picker_title"
-                            android:textColor="?attr/unilifeTextPrimary"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvSyncCurrentTheme"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="@string/theme_notion_light"
-                            android:textColor="?attr/unilifeTextSecondary"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnSyncChangeTheme"
-                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                        android:layout_width="wrap_content"
-                        android:layout_height="38dp"
-                        android:insetTop="0dp"
-                        android:insetBottom="0dp"
-                        android:text="@string/theme_switch_btn"
-                        android:textAllCaps="false"
-                        android:textSize="13sp"
-                        app:cornerRadius="10dp"
-                        app:strokeColor="?attr/unilifePrimary" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Thẻ quyền riêng tư & Đăng xuất (LG-04, LG-05, FR-08.5) -->
+            <!-- Thẻ quyền riêng tư & Đăng xuất -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="?attr/unilifeSurface"
-                app:cardCornerRadius="16dp"
+                app:cardBackgroundColor="@color/pastel_rose_bg"
+                app:cardCornerRadius="24dp"
                 app:cardElevation="0dp"
-                app:strokeColor="?attr/unilifeCardStroke"
-                app:strokeWidth="1dp">
+                app:strokeWidth="0dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="18dp">
+                    android:padding="20dp">
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:lineSpacingExtra="2dp"
                         android:text="@string/sync_privacy_notice"
-                        android:textColor="?attr/unilifeTextSecondary"
+                        android:textColor="@color/text_secondary"
                         android:textSize="12sp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnSyncLogout"
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                         android:layout_width="match_parent"
-                        android:layout_height="44dp"
+                        android:layout_height="48dp"
                         android:layout_marginTop="14dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
                         android:text="@string/sync_btn_logout"
                         android:textAllCaps="false"
-                        android:textColor="?attr/unilifeStatusDanger"
+                        android:textColor="@color/status_danger"
                         android:textSize="14sp"
                         android:textStyle="bold"
-                        app:cornerRadius="12dp"
-                        app:strokeColor="?attr/unilifeStatusDanger" />
+                        app:backgroundTint="@color/surface_white"
+                        app:cornerRadius="999dp"
+                        app:strokeColor="@color/status_danger" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnSyncDeleteAccount"
@@ -373,7 +303,7 @@
                         android:layout_marginTop="4dp"
                         android:text="@string/sync_btn_delete_account"
                         android:textAllCaps="false"
-                        android:textColor="?attr/unilifeStatusDanger"
+                        android:textColor="@color/status_danger"
                         android:textSize="13sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -382,11 +312,11 @@
                 android:id="@+id/tvAppVersionFooter"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="18dp"
                 android:layout_marginBottom="4dp"
                 android:gravity="center"
                 android:text="@string/app_version_footer"
-                android:textColor="?attr/unilifeTextMuted"
+                android:textColor="@color/text_muted"
                 android:textSize="12sp" />
         </LinearLayout>
     </ScrollView>

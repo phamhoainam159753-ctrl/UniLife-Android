@@ -4,47 +4,42 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/unilifeBackground"
+    android:background="@color/background_light"
     android:orientation="vertical"
     tools:context=".activity.AuthActivity">
 
-    <!-- Thanh tiêu đề -->
+    <!-- Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/unilifeSurface"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="8dp"
-        android:paddingTop="10dp"
-        android:paddingEnd="16dp"
+        android:paddingStart="16dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="18dp"
         android:paddingBottom="10dp">
 
         <ImageButton
             android:id="@+id/btnAuthBack"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:background="@drawable/bg_circle_white_btn"
             android:contentDescription="@string/nav_back"
-            android:padding="8dp"
+            android:padding="9dp"
             android:src="@drawable/ic_back"
-            app:tint="?attr/unilifeTextPrimary" />
+            app:tint="@color/text_primary" />
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
+            android:layout_marginStart="12dp"
             android:layout_weight="1"
+            android:letterSpacing="-0.02"
             android:text="@string/auth_screen_title"
-            android:textColor="?attr/unilifeTextPrimary"
-            android:textSize="18sp"
+            android:textColor="@color/text_primary"
+            android:textSize="19sp"
             android:textStyle="bold" />
     </LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="?attr/unilifeDivider" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -52,81 +47,73 @@
         android:layout_weight="1"
         android:clipToPadding="false"
         android:fillViewport="true"
-        android:padding="16dp">
+        android:padding="18dp"
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Thẻ giới thiệu đồng bộ -->
-            <com.google.android.material.card.MaterialCardView
+            <!-- Deep Plum Hero Welcome Card -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="?attr/unilifeSurface"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="0dp"
-                app:strokeColor="?attr/unilifeCardStroke"
-                app:strokeWidth="1dp">
+                android:background="@drawable/bg_hero_plum"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="22dp">
 
-                <LinearLayout
+                <ImageView
+                    android:layout_width="68dp"
+                    android:layout_height="68dp"
+                    android:contentDescription="@string/logo_content_desc"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/img_unilife_logo" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:text="@string/auth_header_title"
+                    android:textColor="@color/surface_white"
+                    android:textSize="19sp"
+                    android:textStyle="bold" />
+
+                <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center_horizontal"
-                    android:orientation="vertical"
-                    android:padding="18dp">
-
-                    <ImageView
-                        android:layout_width="76dp"
-                        android:layout_height="76dp"
-                        android:contentDescription="@string/logo_content_desc"
-                        android:scaleType="fitCenter"
-                        android:src="@drawable/img_unilife_logo" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:gravity="center"
-                        android:text="@string/auth_header_title"
-                        android:textColor="?attr/unilifeTextPrimary"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:gravity="center"
-                        android:lineSpacingExtra="2dp"
-                        android:text="@string/auth_header_subtitle"
-                        android:textColor="?attr/unilifeTextSecondary"
-                        android:textSize="13sp" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+                    android:layout_marginTop="6dp"
+                    android:gravity="center"
+                    android:lineSpacingExtra="2dp"
+                    android:text="@string/auth_header_subtitle"
+                    android:textColor="@color/onboarding_subtitle"
+                    android:textSize="13sp" />
+            </LinearLayout>
 
             <!-- Biểu mẫu Email / Mật khẩu -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="?attr/unilifeSurface"
-                app:cardCornerRadius="16dp"
+                app:cardBackgroundColor="@color/surface_white"
+                app:cardCornerRadius="24dp"
                 app:cardElevation="0dp"
-                app:strokeColor="?attr/unilifeCardStroke"
+                app:strokeColor="@color/divider"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="18dp">
+                    android:padding="20dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/auth_field_email"
-                        android:textColor="?attr/unilifeTextSecondary"
+                        android:textColor="@color/text_secondary"
                         android:textSize="12sp"
                         android:textStyle="bold" />
 
@@ -135,11 +122,11 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        app:boxCornerRadiusBottomEnd="10dp"
-                        app:boxCornerRadiusBottomStart="10dp"
-                        app:boxCornerRadiusTopEnd="10dp"
-                        app:boxCornerRadiusTopStart="10dp"
-                        app:boxStrokeColor="?attr/unilifePrimary"
+                        app:boxCornerRadiusBottomEnd="16dp"
+                        app:boxCornerRadiusBottomStart="16dp"
+                        app:boxCornerRadiusTopEnd="16dp"
+                        app:boxCornerRadiusTopStart="16dp"
+                        app:boxStrokeColor="@color/primary"
                         app:hintEnabled="false">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -150,7 +137,7 @@
                             android:hint="@string/auth_field_email"
                             android:inputType="textEmailAddress"
                             android:maxLines="1"
-                            android:textColor="?attr/unilifeTextPrimary"
+                            android:textColor="@color/text_primary"
                             android:textSize="15sp" />
                     </com.google.android.material.textfield.TextInputLayout>
 
@@ -159,7 +146,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
                         android:text="@string/auth_field_password"
-                        android:textColor="?attr/unilifeTextSecondary"
+                        android:textColor="@color/text_secondary"
                         android:textSize="12sp"
                         android:textStyle="bold" />
 
@@ -168,14 +155,14 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        app:boxCornerRadiusBottomEnd="10dp"
-                        app:boxCornerRadiusBottomStart="10dp"
-                        app:boxCornerRadiusTopEnd="10dp"
-                        app:boxCornerRadiusTopStart="10dp"
-                        app:boxStrokeColor="?attr/unilifePrimary"
+                        app:boxCornerRadiusBottomEnd="16dp"
+                        app:boxCornerRadiusBottomStart="16dp"
+                        app:boxCornerRadiusTopEnd="16dp"
+                        app:boxCornerRadiusTopStart="16dp"
+                        app:boxStrokeColor="@color/primary"
                         app:endIconContentDescription="@string/auth_toggle_password_desc"
                         app:endIconMode="password_toggle"
-                        app:endIconTint="?attr/unilifeTextSecondary"
+                        app:endIconTint="@color/text_secondary"
                         app:hintEnabled="false">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -187,7 +174,7 @@
                             android:imeOptions="actionDone"
                             android:inputType="textPassword"
                             android:maxLines="1"
-                            android:textColor="?attr/unilifeTextPrimary"
+                            android:textColor="@color/text_primary"
                             android:textSize="15sp" />
                     </com.google.android.material.textfield.TextInputLayout>
 
@@ -196,26 +183,22 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="end"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="6dp"
                         android:background="?attr/selectableItemBackground"
-                        android:paddingStart="6dp"
-                        android:paddingTop="4dp"
-                        android:paddingEnd="6dp"
-                        android:paddingBottom="4dp"
+                        android:padding="4dp"
                         android:text="@string/auth_btn_forgot_password"
-                        android:textColor="?attr/unilifePrimary"
-                        android:textSize="12sp"
+                        android:textColor="@color/primary"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
 
-                    <!-- Đồng ý chính sách bảo vệ dữ liệu (LG-02) -->
                     <CheckBox
                         android:id="@+id/cbAuthConsent"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:lineSpacingExtra="2dp"
+                        android:layout_marginTop="8dp"
+                        android:buttonTint="@color/primary"
                         android:text="@string/auth_consent_text"
-                        android:textColor="?attr/unilifeTextSecondary"
+                        android:textColor="@color/text_secondary"
                         android:textSize="12sp" />
 
                     <ProgressBar
@@ -229,27 +212,34 @@
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnAuthLogin"
                         android:layout_width="match_parent"
-                        android:layout_height="46dp"
+                        android:layout_height="52dp"
                         android:layout_marginTop="16dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
                         android:text="@string/auth_btn_login"
                         android:textAllCaps="false"
+                        android:textColor="@color/surface_white"
                         android:textSize="15sp"
                         android:textStyle="bold"
-                        app:cornerRadius="12dp" />
+                        app:backgroundTint="@color/primary"
+                        app:cornerRadius="999dp"
+                        app:elevation="0dp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnAuthRegister"
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                         android:layout_width="match_parent"
-                        android:layout_height="46dp"
-                        android:layout_marginTop="8dp"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="10dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
                         android:text="@string/auth_btn_register"
                         android:textAllCaps="false"
-                        android:textColor="?attr/unilifePrimary"
+                        android:textColor="@color/primary_dark"
                         android:textSize="15sp"
                         android:textStyle="bold"
-                        app:cornerRadius="12dp"
-                        app:strokeColor="?attr/unilifePrimary" />
+                        app:cornerRadius="999dp"
+                        app:strokeColor="@color/primary_dark" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnAuthContinueOffline"
@@ -259,8 +249,8 @@
                         android:layout_marginTop="6dp"
                         android:text="@string/auth_btn_continue_offline"
                         android:textAllCaps="false"
-                        android:textColor="?attr/unilifeTextSecondary"
-                        android:textSize="14sp" />
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>

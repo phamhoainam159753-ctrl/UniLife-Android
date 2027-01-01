@@ -52,6 +52,8 @@ public final class UniLifeTestHelper {
         }
         context.getSharedPreferences("unilife_sync_prefs", Context.MODE_PRIVATE)
                 .edit().clear().commit();
+        context.getSharedPreferences("unilife_onboarding_prefs", Context.MODE_PRIVATE)
+                .edit().putBoolean("onboarding_completed", true).commit();
     }
 
     /**

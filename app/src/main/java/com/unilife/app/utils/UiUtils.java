@@ -107,18 +107,29 @@ public final class UiUtils {
     }
 
     /**
-     * Cập nhật trạng thái chọn cho một tab trong Bottom Nav theo Theme hiện tại.
+     * Cập nhật trạng thái chọn cho một tab trong Floating Capsule Bottom Nav (phong cách Taskhive).
      */
-    public static void styleBottomNavTab(Activity activity, ImageView icon, TextView label, boolean isActive) {
-        int color = ThemeManager.resolveColor(activity,
-                isActive ? R.attr.unilifePrimary : R.attr.unilifeTextSecondary);
+    public static void styleBottomNavTab(Activity activity, View circleContainer, ImageView icon,
+                                         TextView label, boolean isActive) {
+        if (circleContainer != null) {
+            circleContainer.setBackgroundResource(isActive ? R.drawable.bg_nav_active_circle : 0);
+        }
+        int iconColor = activity.getColor(isActive ? R.color.surface_white : R.color.text_secondary);
         if (icon != null) {
-            icon.setColorFilter(color);
+            icon.setColorFilter(iconColor);
         }
         if (label != null) {
-            label.setTextColor(color);
+            int labelColor = activity.getColor(isActive ? R.color.text_primary : R.color.text_secondary);
+            label.setTextColor(labelColor);
             label.setTypeface(null, isActive ? Typeface.BOLD : Typeface.NORMAL);
         }
+    }
+
+    /**
+     * Overload giữ tương thích chữ ký cũ nếu nơi khác gọi 4 tham số.
+     */
+    public static void styleBottomNavTab(Activity activity, ImageView icon, TextView label, boolean isActive) {
+        styleBottomNavTab(activity, null, icon, label, isActive);
     }
 
     public interface OnColorSelectedListener {

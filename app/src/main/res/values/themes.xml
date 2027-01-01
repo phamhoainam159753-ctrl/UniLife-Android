@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 1. Notion Light (Mặc định: nền giấy ấm, viền mảnh, thanh trạng thái sáng) -->
+    <!-- Giao diện duy nhất: Taskhive Pastel-Bento -->
     <style name="Theme.UniLife" parent="Theme.MaterialComponents.Light.NoActionBar">
         <item name="colorPrimary">@color/primary</item>
         <item name="colorPrimaryVariant">@color/primary_dark</item>
         <item name="colorOnPrimary">@color/surface_white</item>
-        <item name="colorSecondary">@color/primary</item>
+        <item name="colorSecondary">@color/accent_violet</item>
         <item name="colorOnSecondary">@color/surface_white</item>
-        <item name="android:statusBarColor">@color/surface_white</item>
+        <item name="android:statusBarColor">@color/background_light</item>
         <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/background_light</item>
         <item name="android:windowBackground">@color/background_light</item>
 
         <item name="unilifePrimary">@color/primary</item>
@@ -30,155 +31,8 @@
         <item name="unilifeIsDark">false</item>
     </style>
 
-    <!-- 2. Notion Dark Mode -->
-    <style name="Theme.UniLife.Dark" parent="Theme.MaterialComponents.NoActionBar">
-        <item name="colorPrimary">@color/dark_primary</item>
-        <item name="colorPrimaryVariant">@color/dark_primary_dark</item>
-        <item name="colorOnPrimary">@color/surface_white</item>
-        <item name="colorSecondary">@color/dark_primary</item>
-        <item name="colorOnSecondary">@color/surface_white</item>
-        <item name="android:statusBarColor">@color/dark_surface</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowBackground">@color/dark_background</item>
-
-        <item name="unilifePrimary">@color/dark_primary</item>
-        <item name="unilifePrimaryDark">@color/dark_primary_dark</item>
-        <item name="unilifePrimaryLight">@color/dark_primary_light</item>
-        <item name="unilifeBackground">@color/dark_background</item>
-        <item name="unilifeSurface">@color/dark_surface</item>
-        <item name="unilifeCardStroke">@color/dark_stroke</item>
-        <item name="unilifeDivider">@color/dark_stroke</item>
-        <item name="unilifeTextPrimary">@color/dark_text_primary</item>
-        <item name="unilifeTextSecondary">@color/dark_text_secondary</item>
-        <item name="unilifeTextMuted">@color/dark_text_muted</item>
-        <item name="unilifeStatusSuccess">@color/dark_success</item>
-        <item name="unilifeStatusSuccessBg">@color/dark_success_bg</item>
-        <item name="unilifeStatusWarning">@color/dark_warning</item>
-        <item name="unilifeStatusWarningBg">@color/dark_warning_bg</item>
-        <item name="unilifeStatusDanger">@color/dark_danger</item>
-        <item name="unilifeStatusDangerBg">@color/dark_danger_bg</item>
-        <item name="unilifeIsDark">true</item>
-    </style>
-
-    <!-- 3. Thời tiết: Ngày Nắng -->
-    <style name="Theme.UniLife.Sunny" parent="Theme.UniLife">
-        <item name="colorPrimary">@color/sunny_primary</item>
-        <item name="colorPrimaryVariant">@color/sunny_primary_dark</item>
-        <item name="colorSecondary">@color/sunny_primary</item>
-        <item name="android:statusBarColor">@color/sunny_surface</item>
-        <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowBackground">@color/sunny_background</item>
-
-        <item name="unilifePrimary">@color/sunny_primary</item>
-        <item name="unilifePrimaryDark">@color/sunny_primary</item>
-        <item name="unilifePrimaryLight">@color/sunny_primary_light</item>
-        <item name="unilifeBackground">@color/sunny_background</item>
-        <item name="unilifeSurface">@color/sunny_surface</item>
-        <item name="unilifeCardStroke">@color/sunny_stroke</item>
-        <item name="unilifeDivider">@color/sunny_stroke</item>
-        <item name="unilifeTextPrimary">@color/sunny_text_primary</item>
-        <item name="unilifeTextSecondary">@color/sunny_text_secondary</item>
-        <item name="unilifeTextMuted">@color/sunny_text_muted</item>
-        <item name="unilifeIsDark">false</item>
-    </style>
-
-    <!-- 4. Thời tiết: Ngày Mưa -->
-    <style name="Theme.UniLife.Rainy" parent="Theme.UniLife">
-        <item name="colorPrimary">@color/rainy_primary</item>
-        <item name="colorPrimaryVariant">@color/rainy_primary_dark</item>
-        <item name="colorSecondary">@color/rainy_primary</item>
-        <item name="android:statusBarColor">@color/rainy_surface</item>
-        <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowBackground">@color/rainy_background</item>
-
-        <item name="unilifePrimary">@color/rainy_primary</item>
-        <item name="unilifePrimaryDark">@color/rainy_primary</item>
-        <item name="unilifePrimaryLight">@color/rainy_primary_light</item>
-        <item name="unilifeBackground">@color/rainy_background</item>
-        <item name="unilifeSurface">@color/rainy_surface</item>
-        <item name="unilifeCardStroke">@color/rainy_stroke</item>
-        <item name="unilifeDivider">@color/rainy_stroke</item>
-        <item name="unilifeTextPrimary">@color/rainy_text_primary</item>
-        <item name="unilifeTextSecondary">@color/rainy_text_secondary</item>
-        <item name="unilifeTextMuted">@color/rainy_text_muted</item>
-        <item name="unilifeIsDark">false</item>
-    </style>
-
-    <!-- 5. Phong cách IT (Terminal / IDE Dev) -->
-    <style name="Theme.UniLife.IT" parent="Theme.UniLife.Dark">
-        <item name="colorPrimary">@color/it_primary</item>
-        <item name="colorPrimaryVariant">@color/it_primary_dark</item>
-        <item name="colorSecondary">@color/it_success</item>
-        <item name="android:statusBarColor">@color/it_surface</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowBackground">@color/it_background</item>
-
-        <item name="unilifePrimary">@color/it_primary</item>
-        <item name="unilifePrimaryDark">@color/it_primary_dark</item>
-        <item name="unilifePrimaryLight">@color/it_primary_light</item>
-        <item name="unilifeBackground">@color/it_background</item>
-        <item name="unilifeSurface">@color/it_surface</item>
-        <item name="unilifeCardStroke">@color/it_stroke</item>
-        <item name="unilifeDivider">@color/it_stroke</item>
-        <item name="unilifeTextPrimary">@color/it_text_primary</item>
-        <item name="unilifeTextSecondary">@color/it_text_secondary</item>
-        <item name="unilifeTextMuted">@color/it_text_muted</item>
-        <item name="unilifeStatusSuccess">@color/it_success</item>
-        <item name="unilifeStatusWarning">@color/it_warning</item>
-        <item name="unilifeStatusDanger">@color/it_danger</item>
-        <item name="unilifeIsDark">true</item>
-    </style>
-
-    <!-- 6. Phong cách Game (Cyber Neon Arcade) -->
-    <style name="Theme.UniLife.Game" parent="Theme.UniLife.Dark">
-        <item name="colorPrimary">@color/game_primary</item>
-        <item name="colorPrimaryVariant">@color/game_primary_dark</item>
-        <item name="colorSecondary">@color/game_success</item>
-        <item name="android:statusBarColor">@color/game_surface</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowBackground">@color/game_background</item>
-
-        <item name="unilifePrimary">@color/game_primary</item>
-        <item name="unilifePrimaryDark">@color/game_primary_dark</item>
-        <item name="unilifePrimaryLight">@color/game_primary_light</item>
-        <item name="unilifeBackground">@color/game_background</item>
-        <item name="unilifeSurface">@color/game_surface</item>
-        <item name="unilifeCardStroke">@color/game_stroke</item>
-        <item name="unilifeDivider">@color/game_stroke</item>
-        <item name="unilifeTextPrimary">@color/game_text_primary</item>
-        <item name="unilifeTextSecondary">@color/game_text_secondary</item>
-        <item name="unilifeTextMuted">@color/game_text_muted</item>
-        <item name="unilifeStatusSuccess">@color/game_success</item>
-        <item name="unilifeStatusSuccessBg">@color/game_success_bg</item>
-        <item name="unilifeStatusWarning">@color/game_warning</item>
-        <item name="unilifeStatusWarningBg">@color/game_warning_bg</item>
-        <item name="unilifeStatusDanger">@color/game_danger</item>
-        <item name="unilifeStatusDangerBg">@color/game_danger_bg</item>
-        <item name="unilifeIsDark">true</item>
-    </style>
-
     <!-- Biến thể Tab (hiệu ứng chuyển mượt fade cho 4 màn hình Bottom Nav) -->
     <style name="Theme.UniLife.Tab" parent="Theme.UniLife">
-        <item name="android:windowAnimationStyle">@style/UniLifeTabWindowAnimation</item>
-    </style>
-
-    <style name="Theme.UniLife.Dark.Tab" parent="Theme.UniLife.Dark">
-        <item name="android:windowAnimationStyle">@style/UniLifeTabWindowAnimation</item>
-    </style>
-
-    <style name="Theme.UniLife.Sunny.Tab" parent="Theme.UniLife.Sunny">
-        <item name="android:windowAnimationStyle">@style/UniLifeTabWindowAnimation</item>
-    </style>
-
-    <style name="Theme.UniLife.Rainy.Tab" parent="Theme.UniLife.Rainy">
-        <item name="android:windowAnimationStyle">@style/UniLifeTabWindowAnimation</item>
-    </style>
-
-    <style name="Theme.UniLife.IT.Tab" parent="Theme.UniLife.IT">
-        <item name="android:windowAnimationStyle">@style/UniLifeTabWindowAnimation</item>
-    </style>
-
-    <style name="Theme.UniLife.Game.Tab" parent="Theme.UniLife.Game">
         <item name="android:windowAnimationStyle">@style/UniLifeTabWindowAnimation</item>
     </style>
 

@@ -4,43 +4,43 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/unilifeBackground"
+    android:background="@color/background_light"
     android:orientation="vertical"
     tools:context=".activity.GpaActivity">
 
-    <!-- Thanh tiêu đề với nút Quay lại -->
+    <!-- Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/unilifeSurface"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="8dp"
-        android:paddingTop="10dp"
-        android:paddingEnd="12dp"
+        android:paddingStart="16dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="18dp"
         android:paddingBottom="10dp">
 
         <ImageButton
             android:id="@+id/btnGpaBack"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:background="@drawable/bg_circle_white_btn"
             android:contentDescription="@string/nav_back"
-            android:padding="8dp"
+            android:padding="9dp"
             android:src="@drawable/ic_back"
-            app:tint="?attr/unilifeTextPrimary" />
+            app:tint="@color/text_primary" />
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
+            android:layout_marginStart="12dp"
             android:layout_marginEnd="8dp"
             android:layout_weight="1"
             android:ellipsize="end"
-            android:maxLines="2"
+            android:letterSpacing="-0.02"
+            android:maxLines="1"
             android:text="@string/gpa_screen_title"
-            android:textColor="?attr/unilifeTextPrimary"
-            android:textSize="17sp"
+            android:textColor="@color/text_primary"
+            android:textSize="19sp"
             android:textStyle="bold" />
 
         <com.google.android.material.button.MaterialButton
@@ -51,32 +51,34 @@
             android:insetBottom="0dp"
             android:text="@string/gpa_add_btn"
             android:textAllCaps="false"
+            android:textColor="@color/surface_white"
             android:textSize="13sp"
-            app:cornerRadius="999dp" />
+            android:textStyle="bold"
+            app:backgroundTint="@color/primary_dark"
+            app:cornerRadius="999dp"
+            app:elevation="0dp" />
     </LinearLayout>
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="?attr/unilifeDivider" />
-
-    <!-- Thẻ tổng kết GPA Hero Gradient (FR-04.3) -->
+    <!-- Thẻ tổng kết GPA Deep Plum Hero -->
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="16dp"
+        android:layout_marginStart="18dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginEnd="18dp"
+        android:layout_marginBottom="14dp"
         app:cardBackgroundColor="@android:color/transparent"
-        app:cardCornerRadius="22dp"
+        app:cardCornerRadius="24dp"
         app:cardElevation="0dp"
         app:strokeWidth="0dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_hero_gradient"
+            android:background="@drawable/bg_hero_plum"
             android:baselineAligned="false"
             android:orientation="horizontal"
-            android:padding="20dp">
+            android:padding="22dp">
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -97,17 +99,16 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:alpha="0.85"
                     android:text="@string/gpa_label_gpa4"
-                    android:textColor="@color/surface_white"
+                    android:textColor="@color/onboarding_subtitle"
                     android:textSize="12sp" />
             </LinearLayout>
 
             <View
                 android:layout_width="1dp"
-                android:layout_height="48dp"
+                android:layout_height="46dp"
                 android:layout_gravity="center_vertical"
-                android:alpha="0.35"
+                android:alpha="0.25"
                 android:background="@color/surface_white" />
 
             <LinearLayout
@@ -129,17 +130,16 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:alpha="0.85"
                     android:text="@string/gpa_label_avg10"
-                    android:textColor="@color/surface_white"
+                    android:textColor="@color/onboarding_subtitle"
                     android:textSize="12sp" />
             </LinearLayout>
 
             <View
                 android:layout_width="1dp"
-                android:layout_height="48dp"
+                android:layout_height="46dp"
                 android:layout_gravity="center_vertical"
-                android:alpha="0.35"
+                android:alpha="0.25"
                 android:background="@color/surface_white" />
 
             <LinearLayout
@@ -161,46 +161,43 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:alpha="0.85"
                     android:text="@string/gpa_label_credits"
-                    android:textColor="@color/surface_white"
+                    android:textColor="@color/onboarding_subtitle"
                     android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- Bộ lọc học kỳ -->
+    <!-- Bộ lọc học kỳ dạng Pill trắng -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/unilifeSurface"
+        android:layout_marginStart="18dp"
+        android:layout_marginEnd="18dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/bg_search_pill"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="16dp"
-        android:paddingTop="8dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="8dp">
+        android:paddingTop="4dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="4dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/gpa_semester_filter_label"
-            android:textColor="?attr/unilifeTextPrimary"
-            android:textSize="14sp"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp"
             android:textStyle="bold" />
 
         <Spinner
             android:id="@+id/spnGpaSemester"
             android:layout_width="0dp"
             android:layout_height="40dp"
-            android:layout_marginStart="12dp"
+            android:layout_marginStart="10dp"
             android:layout_weight="1" />
     </LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="?attr/unilifeDivider" />
 
     <!-- Danh sách điểm môn học + Empty State -->
     <FrameLayout
@@ -215,7 +212,11 @@
             android:clipToPadding="false"
             android:divider="@android:color/transparent"
             android:dividerHeight="10dp"
-            android:padding="16dp" />
+            android:paddingStart="18dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="24dp"
+            android:scrollbars="none" />
 
         <LinearLayout
             android:id="@+id/emptyViewGpa"
@@ -237,7 +238,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:text="@string/gpa_empty_title"
-                android:textColor="?attr/unilifeTextPrimary"
+                android:textColor="@color/text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -247,7 +248,7 @@
                 android:layout_marginTop="4dp"
                 android:gravity="center"
                 android:text="@string/gpa_empty_hint"
-                android:textColor="?attr/unilifeTextSecondary"
+                android:textColor="@color/text_secondary"
                 android:textSize="13sp" />
         </LinearLayout>
     </FrameLayout>

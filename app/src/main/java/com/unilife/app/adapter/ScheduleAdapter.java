@@ -8,16 +8,17 @@ import android.widget.BaseAdapter;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
+import androidx.core.content.ContextCompat;
+
+import com.google.android.material.card.MaterialCardView;
 import com.unilife.app.R;
 import com.unilife.app.model.Schedule;
-import com.unilife.app.utils.ThemeManager;
-import com.unilife.app.utils.UiUtils;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Adapter hiển thị danh sách môn học theo ngày trên {@link com.unilife.app.activity.ScheduleActivity},
+ * Adapter hiển thị danh sách môn học theo Timeline pastel trên {@link com.unilife.app.activity.ScheduleActivity},
  * áp dụng bắt buộc mẫu {@code ViewHolder} theo NFR-12.
  */
 public class ScheduleAdapter extends BaseAdapter {
@@ -27,6 +28,14 @@ public class ScheduleAdapter extends BaseAdapter {
 
         void onDelete(Schedule schedule);
     }
+
+    private static final int[] PASTEL_FALLBACKS = {
+            R.color.pastel_lavender_bg,
+            R.color.pastel_mint_bg,
+            R.color.pastel_rose_bg,
+            R.color.pastel_sky_bg,
+            R.color.pastel_cream_bg
+    };
 
     private final Context context;
     private final LayoutInflater inflater;
@@ -74,9 +83,11 @@ public class ScheduleAdapter extends BaseAdapter {
         }
 
         Schedule item = getItem(position);
-        int accentColor = UiUtils.parseColorSafe(item.getColorHex(),
-                ThemeManager.resolveColor(context, R.attr.unilifePrimary));
-        holder.viewColor.setBackgroundColor(accentColor);
+        int bgColor = resolvePastelCardColor(item.getColorHex(), position);
+        holder.cardSchedule.setCardBackgroundColor(bgColor);
+
+        holder.tvStart.setText(item.getStartTime() != null ? item.getStartTime() : "");
+        holder.tvEnd.setText(item.getEndTime() != null ? item.getEndTime() : "");
         holder.tvTime.setText(context.getString(R.string.schedule_time_range,
                 item.getStartTime(), item.getEndTime()));
         holder.tvSubject.setText(item.getSubjectName());
@@ -107,8 +118,37 @@ public class ScheduleAdapter extends BaseAdapter {
         return convertView;
     }
 
+    private int resolvePastelCardColor(String colorHex, int position) {
+        if (colorHex == null || colorHex.trim().isEmpty()) {
+            return ContextCompat.getColor(context, PASTEL_FALLBACKS[position % PASTEL_FALLBACKS.length]);
+        }
+        String hex = colorHex.trim().toUpperCase();
+        // Ánh xạ cả mã màu đậm cũ lẫn mã màu pastel mới về hệ pastel Taskhive
+        if ("#5B4BDB".equals(hex) || "#E8DDF7".equals(hex)) {
+            return ContextCompat.getColor(context, R.color.pastel_lavender_bg);
+        }
+        if ("#10B981".equals(hex) || "#DCECE3".equals(hex)) {
+            return ContextCompat.getColor(context, R.color.pastel_mint_bg);
+        }
+        if ("#F59E0B".equals(hex) || "#F5EEDB".equals(hex)) {
+            return ContextCompat.getColor(context, R.color.pastel_cream_bg);
+        }
+        if ("#EF4444".equals(hex) || "#EC4899".equals(hex) || "#F5DFDF".equals(hex)) {
+            return ContextCompat.getColor(context, R.color.pastel_rose_bg);
+        }
+        if ("#3B82F6".equals(hex) || "#DFECF8".equals(hex)) {
+            return ContextCompat.getColor(context, R.color.pastel_sky_bg);
+        }
+        if ("#E2E8F0".equals(hex)) {
+            return ContextCompat.getColor(context, R.color.pastel_slate_bg);
+        }
+        return ContextCompat.getColor(context, PASTEL_FALLBACKS[position % PASTEL_FALLBACKS.length]);
+    }
+
     static class ViewHolder {
-        final View viewColor;
+        final MaterialCardView cardSchedule;
+        final TextView tvStart;
+        final TextView tvEnd;
         final TextView tvTime;
         final TextView tvSubject;
         final TextView tvMeta;
@@ -116,7 +156,9 @@ public class ScheduleAdapter extends BaseAdapter {
         final ImageButton btnDelete;
 
         ViewHolder(View root) {
-            viewColor = root.findViewById(R.id.viewScheduleColor);
+            cardSchedule = root.findViewById(R.id.cardScheduleItem);
+            tvStart = root.findViewById(R.id.tvScheduleStart);
+            tvEnd = root.findViewById(R.id.tvScheduleEnd);
             tvTime = root.findViewById(R.id.tvScheduleTime);
             tvSubject = root.findViewById(R.id.tvScheduleSubject);
             tvMeta = root.findViewById(R.id.tvScheduleMeta);
